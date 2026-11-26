@@ -5,6 +5,8 @@
 **Sitio web multipágina para una cafetería de especialidad urbana con alma rústica.**
 HTML5 semántico, CSS3 moderno y JavaScript vanilla: sin frameworks, sin dependencias de build y pensado para cargar rápido incluso con datos móviles.
 
+🌐 **Sitio en vivo:** [coffee-rustico.vercel.app](https://coffee-rustico.vercel.app)
+
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
@@ -44,8 +46,8 @@ El proyecto prioriza tres cosas: una experiencia visual cuidada, **peso de pági
 | Página | Archivo | Contenido |
 |---|---|---|
 | **Inicio** | `index.html` | Hero con video de fondo, reservas, ubicación con mapa y footer |
-| **Menú** | `menu.html` | Cafés, bebidas frías, postres y alimentos con filtros por categoría |
-| **Comunidad** | `comunidad.html` | Testimonios y formulario demo para escribir una reseña |
+| **Menú** | `menu.html` | Cafés, bebidas frías, postres y alimentos con filtros por categoría y visor de foto en cada producto |
+| **Comunidad** | `comunidad.html` | Testimonios de ejemplo y formulario demo para escribir una reseña |
 
 ---
 
@@ -54,10 +56,11 @@ El proyecto prioriza tres cosas: una experiencia visual cuidada, **peso de pági
 - **Hero con video de fondo**: video ligero alojado en el propio proyecto, con versión específica para móviles y póster que se pinta al instante.
 - **Navbar dinámico**: transparente sobre el hero y sólido al hacer scroll; menú hamburguesa en móvil y *scrollspy* que resalta la sección visible.
 - **Menú filtrable**: filtrado por categoría con animaciones de entrada y estado `aria-pressed` en los botones.
+- **Visor de producto**: los 32 productos del menú abren una ventana (`<dialog>`) con su foto, precio, descripción y detalles de preparación. La foto se descarga solo al abrirla o al pasar el cursor por el nombre, así no pesa en la carga inicial.
 - **Reservas por WhatsApp**: el formulario valida en tiempo real (fecha, hora, teléfono y correo) y genera un mensaje prellenado que abre `wa.me` con todos los datos de la reserva.
 - **Validación de fecha y hora**: no permite fechas pasadas, y si la reserva es para hoy la hora debe ser posterior a la actual.
 - **Mapa de ubicación**: el iframe de Google Maps se inyecta por JavaScript para no bloquear la carga inicial.
-- **Reseñas de la comunidad**: panel colapsable con calificación por estrellas y feedback visual (demo de interfaz, sin backend).
+- **Reseñas de la comunidad**: panel colapsable con calificación por estrellas y feedback visual (demo de interfaz, sin backend). Avisos visibles indican que las reseñas son de ejemplo y que el formulario no publica nada.
 - **Animaciones al hacer scroll**: *reveal* con `IntersectionObserver` y retrasos escalonados en grupos de tarjetas.
 - **Botón flotante de WhatsApp** para contacto directo desde cualquier página.
 - **Diseño responsivo** con CSS Grid, Flexbox y Custom Properties.
