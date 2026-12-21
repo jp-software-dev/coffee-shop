@@ -5,7 +5,7 @@
 **Sitio web multipágina para una cafetería de especialidad urbana con alma rústica.**
 HTML5 semántico, CSS3 moderno y JavaScript vanilla: sin frameworks, sin dependencias de build y pensado para cargar rápido incluso con datos móviles.
 
-🌐 **Sitio en vivo:** [coffee-rustico.vercel.app](https://coffee-rustico.vercel.app)
+🌐 **Sitio en vivo:** [coffee-rustico.vercel.app](https://coffee-rustico.vercel.app) · [cafe-rustico.vanguarddevsec.com](https://cafe-rustico.vanguarddevsec.com)
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
@@ -28,14 +28,14 @@ HTML5 semántico, CSS3 moderno y JavaScript vanilla: sin frameworks, sin depende
 - [Sistema de diseño](#-sistema-de-diseño)
 - [Estructura del proyecto](#-estructura-del-proyecto)
 - [Instalación y uso](#-instalación-y-uso)
-- [Despliegue](#-despliegue)
+- [Ramas y despliegue](#-ramas-y-despliegue)
 - [Licencia](#-licencia)
 
 ---
 
 ## 📖 Descripción
 
-**Café Rústico** es el frontend de una cafetería contemporánea. Presenta la identidad de la marca, un menú filtrable por categorías, un sistema de reservas que envía la solicitud directamente por **WhatsApp** y una sección de reseñas de la comunidad.
+**Café Rústico** es el frontend de una cafetería contemporánea. Presenta la identidad de la marca, un menú organizado por categorías, un sistema de reservas que envía la solicitud directamente por **WhatsApp** y una sección de reseñas de la comunidad.
 
 El proyecto prioriza tres cosas: una experiencia visual cuidada, **peso de página bajo** (menos de 3 MB en total, video incluido) y accesibilidad.
 
@@ -46,7 +46,7 @@ El proyecto prioriza tres cosas: una experiencia visual cuidada, **peso de pági
 | Página | Archivo | Contenido |
 |---|---|---|
 | **Inicio** | `index.html` | Hero con video de fondo, reservas, ubicación con mapa y footer |
-| **Menú** | `menu.html` | Cafés, bebidas frías, postres y alimentos con filtros por categoría y visor de foto en cada producto |
+| **Menú** | `menu.html` | Cafés, bebidas frías, postres y alimentos, con visor de foto en cada producto |
 | **Comunidad** | `comunidad.html` | Testimonios de ejemplo y formulario demo para escribir una reseña |
 
 ---
@@ -55,8 +55,8 @@ El proyecto prioriza tres cosas: una experiencia visual cuidada, **peso de pági
 
 - **Hero con video de fondo**: video ligero alojado en el propio proyecto, con versión específica para móviles y póster que se pinta al instante.
 - **Navbar dinámico**: transparente sobre el hero y sólido al hacer scroll; menú hamburguesa en móvil y *scrollspy* que resalta la sección visible.
-- **Menú filtrable**: filtrado por categoría con animaciones de entrada y estado `aria-pressed` en los botones.
-- **Visor de producto**: los 32 productos del menú abren una ventana (`<dialog>`) con su foto, precio, descripción y detalles de preparación. La foto se descarga solo al abrirla o al pasar el cursor por el nombre, así no pesa en la carga inicial.
+- **Menú por categorías**: cuatro secciones (cafés, bebidas frías, postres y alimentos) con cabecera fotográfica.
+- **Visor de producto**: los 32 productos del menú abren una ventana (`<dialog>`) con su foto, precio, descripción y detalles de preparación, sin botones adicionales: solo el de cerrar. La foto se descarga solo al abrirla o al pasar el cursor por el nombre, así no pesa en la carga inicial.
 - **Reservas por WhatsApp**: el formulario valida en tiempo real (fecha, hora, teléfono y correo) y genera un mensaje prellenado que abre `wa.me` con todos los datos de la reserva.
 - **Validación de fecha y hora**: no permite fechas pasadas, y si la reserva es para hoy la hora debe ser posterior a la actual.
 - **Mapa de ubicación**: el iframe de Google Maps se inyecta por JavaScript para no bloquear la carga inicial.
@@ -104,10 +104,11 @@ ffmpeg -i original.mp4 -an -vf "scale=854:480:flags=lanczos,format=yuv420p" \
 
 ## ♿ Accesibilidad
 
-- **`prefers-reduced-motion`**: si el usuario lo tiene activado, el video del hero **no se descarga** y solo se muestra el póster estático. También se desactivan las animaciones de entrada y del botón flotante. Hay un respaldo en CSS por si JavaScript está desactivado.
+- **`prefers-reduced-motion`**: si el usuario lo tiene activado, se desactivan las animaciones de entrada y del botón flotante. El video del hero sí se reproduce automáticamente.
+- El video del hero tiene un botón para pausarlo y reanudarlo (WCAG 2.2.2).
 - HTML semántico (`nav`, `main`, `section`, `footer`) e idioma declarado (`lang="es"`).
 - Errores de validación anunciados a lectores de pantalla con `role="alert"` y `aria-describedby`.
-- Filtros del menú con `aria-pressed` y botón de WhatsApp con `aria-label`.
+- Botón flotante de WhatsApp con `aria-label` y calificación por estrellas navegable con teclado.
 - Contraste de la paleta pensado para texto claro sobre el overlay oscuro del hero.
 
 ---
@@ -150,20 +151,21 @@ El formulario de reservas no tiene backend, pero incluye protecciones del lado d
 ```text
 coffee-shop/
 ├── index.html              # Inicio: hero, reservas y ubicación
-├── menu.html               # Menú con filtros por categoría
+├── menu.html               # Menú por categorías con visor de fotos
 ├── comunidad.html          # Reseñas y testimonios
 ├── css/
 │   ├── style.css           # Estilos globales, tokens y layout
 │   ├── menu.css            # Estilos específicos del menú
 │   └── animations.css      # Animaciones y reduced-motion
 ├── js/
-│   └── main.js             # Navbar, scroll reveal, filtros, reservas, mapa y reseñas
+│   └── main.js             # Navbar, scroll reveal, reservas, mapa, reseñas y visor de fotos
 ├── public/
 │   ├── cafe_icono.ico
 │   └── assets/
 │       ├── images/
 │       │   ├── hero/       # Póster WebP del hero
-│       │   └── logo/       # Logo SVG
+│       │   ├── logo/       # Logo SVG
+│       │   └── menu/       # Fotos WebP de los 32 productos
 │       └── videos/         # Video del hero en 720p y 480p
 └── package.json
 ```
@@ -187,13 +189,16 @@ El sitio es 100 % estático: también puedes abrirlo con cualquier servidor HTTP
 
 ---
 
-## 🌐 Despliegue
+## 🌐 Ramas y despliegue
 
-Al ser un sitio estático, se puede publicar en **GitHub Pages**, **Netlify** o **Vercel** sin configuración adicional. El `package.json` incluye un script para GitHub Pages:
+| Rama | Uso | Vercel |
+|---|---|---|
+| `main` | Rama principal, versión estable | Producción |
+| `development` | Integración de cambios antes de pasar a `main` | Vista previa |
 
-```bash
-npx gh-pages -d .
-```
+Flujo de trabajo: los cambios se hacen en `development`, se revisan en su vista previa y después se integran en `main`.
+
+El sitio se publica en **Vercel** como proyecto estático, sin paso de build.
 
 ---
 

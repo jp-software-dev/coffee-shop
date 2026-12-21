@@ -31,17 +31,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.getElementById('nav-links');
     const links = document.querySelectorAll('.nav-links a');
 
+    /* Lucide sustituye el <i> por un <svg>, así que para cambiar de ícono se vuelve a insertar el <i> */
+    const setToggleIcon = (name) => {
+        if (typeof lucide === 'undefined') return;
+        mobileToggle.innerHTML = `<i data-lucide="${name}"></i>`;
+        lucide.createIcons();
+    };
+
     /* Alterna el menú mobile: muestra/oculta el dropdown y cambia el ícono (menú a x) */
     const toggleMobileMenu = () => {
         const isOpen = navLinks.classList.toggle('mobile-active');
         navbar.classList.toggle('menu-open', isOpen);
         mobileToggle.setAttribute('aria-expanded', isOpen);
 
-        const icon = mobileToggle.querySelector('i');
-        if (icon) {
-            icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
+        setToggleIcon(isOpen ? 'x' : 'menu');
     };
 
     /* Fuerza el cierre del menú móvil y reinicia sus íconos a su estado original */
@@ -49,12 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.classList.remove('mobile-active');
         navbar.classList.remove('menu-open');
         mobileToggle.setAttribute('aria-expanded', 'false');
-
-        const icon = mobileToggle.querySelector('i');
-        if (icon) {
-            icon.setAttribute('data-lucide', 'menu');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
+        setToggleIcon('menu');
     };
 
     /* Si existen los elementos del menú móvil, asigna los eventos de clic al botón y a cada enlace */
