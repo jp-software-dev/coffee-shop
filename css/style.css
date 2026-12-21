@@ -658,8 +658,11 @@ img { max-width: 100%; display: block; }
     gap: 8px;
 }
 
-/* Oculta los radios nativos, dejando visibles solo los íconos de estrella asociados */
-.star-rating-input input { display: none; }
+/* Oculta los radios nativos, dejando visibles solo los íconos de estrella asociados. No se usa display:none
+   porque el navegador no podría mostrar el aviso "selecciona una opción" al enviar sin calificación */
+.star-rating-input { position: relative; }
+.star-rating-input input { position: absolute; opacity: 0; width: 1px; height: 1px; bottom: 0; right: 50%; }
+.star-rating-input input:focus-visible + label { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 4px; }
 
 /* Estrella inactiva por defecto, en un tono neutro discreto */
 .star-rating-input label {
@@ -1165,6 +1168,12 @@ img { max-width: 100%; display: block; }
     }
 }
 
+/* Entre 769px y 992px el logo se partía en dos líneas: se compacta el navbar */
+@media screen and (min-width: 769px) and (max-width: 992px) {
+    .nav-links { gap: 18px; }
+    .logo span { font-size: 1.4rem; white-space: nowrap; }
+}
+
 /* Tablet portrait (Dispositivos pequeños y tablets verticales, hasta 768px) */
 @media screen and (max-width: 768px) {
     /* Acorta el relleno vertical del menú fijo superior */
@@ -1199,12 +1208,13 @@ img { max-width: 100%; display: block; }
         visibility: visible;
         transition: right 0.4s ease-in-out;
         border-top: none;
-        box-shadow: -5px 0 20px rgba(0,0,0,0.3);
     }
 
-    /* Clase enlazada con JavaScript para revelar el menú deslizando desde la derecha */
-    .nav-links.mobile-active { 
-        right: 0; 
+    /* Clase enlazada con JavaScript para revelar el menú deslizando desde la derecha.
+       La sombra solo se aplica abierto: con el panel oculto se asomaba en el borde derecho */
+    .nav-links.mobile-active {
+        right: 0;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.3);
     }
 
     /* Ajusta el ancho de los ítems de la lista para que ocupen todo el ancho disponible del menú */
