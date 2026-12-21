@@ -5,7 +5,7 @@
 **Sitio web multipágina para una cafetería de especialidad urbana con alma rústica.**
 HTML5 semántico, CSS3 moderno y JavaScript vanilla: sin frameworks, sin dependencias de build y pensado para cargar rápido incluso con datos móviles.
 
-🌐 **Sitio en vivo:** [coffee-rustico.vercel.app](https://coffee-rustico.vercel.app) · [cafe-rustico.vanguarddevsec.com](https://cafe-rustico.vanguarddevsec.com)
+🌐 **Sitio en vivo:** [coffee-rustico.vercel.app](https://coffee-rustico.vercel.app)
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
