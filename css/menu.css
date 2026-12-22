@@ -483,6 +483,10 @@
     border: 0; padding: 0; background: transparent; overflow: visible;
     width: min(92vw, 500px); max-width: 500px; max-height: none; margin: auto;
 }
+/* Con el visor abierto la página queda bloqueada: showModal() ya impide clics y foco, esto impide el scroll */
+html:has(.photo-dialog[open]) { overflow: hidden; }
+.photo-dialog[open], .photo-dialog::backdrop { touch-action: none; }
+.photo-dialog[open] .photo-body { touch-action: pan-y; overscroll-behavior: contain; }
 .photo-dialog::backdrop { background: rgba(30, 21, 15, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 
 .photo-card {

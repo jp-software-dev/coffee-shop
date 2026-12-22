@@ -56,7 +56,7 @@ El proyecto prioriza tres cosas: una experiencia visual cuidada, **peso de pági
 - **Hero con video de fondo**: video ligero alojado en el propio proyecto, con versión específica para móviles y póster que se pinta al instante.
 - **Navbar dinámico**: transparente sobre el hero y sólido al hacer scroll; menú hamburguesa en móvil y *scrollspy* que resalta la sección visible.
 - **Menú por categorías**: cuatro secciones (cafés, bebidas frías, postres y alimentos) con cabecera fotográfica.
-- **Visor de producto**: los 32 productos del menú abren una ventana (`<dialog>`) con su foto, precio, descripción y detalles de preparación, sin botones adicionales: solo el de cerrar. La foto se descarga solo al abrirla o al pasar el cursor por el nombre, así no pesa en la carga inicial.
+- **Visor de producto**: los 32 productos del menú abren una ventana (`<dialog>`) con su foto, precio, descripción y detalles de preparación, sin botones adicionales: solo el de cerrar. Mientras está abierta, la página no se puede desplazar. La foto se descarga solo al abrirla o al pasar el cursor por el nombre, así no pesa en la carga inicial.
 - **Reservas por WhatsApp**: el formulario valida en tiempo real (fecha, hora, teléfono y correo) y genera un mensaje prellenado que abre `wa.me` con todos los datos de la reserva.
 - **Validación de fecha y hora**: no permite fechas pasadas, y si la reserva es para hoy la hora debe ser posterior a la actual.
 - **Mapa de ubicación**: el iframe de Google Maps se inyecta por JavaScript para no bloquear la carga inicial.
@@ -105,7 +105,7 @@ ffmpeg -i original.mp4 -an -vf "scale=854:480:flags=lanczos,format=yuv420p" \
 ## ♿ Accesibilidad
 
 - **`prefers-reduced-motion`**: si el usuario lo tiene activado, se desactivan las animaciones de entrada y del botón flotante. El video del hero sí se reproduce automáticamente.
-- El video del hero tiene un botón para pausarlo y reanudarlo (WCAG 2.2.2).
+- El video del hero es decorativo: se reproduce en bucle, sin audio y sin controles.
 - HTML semántico (`nav`, `main`, `section`, `footer`) e idioma declarado (`lang="es"`).
 - Errores de validación anunciados a lectores de pantalla con `role="alert"` y `aria-describedby`.
 - Botón flotante de WhatsApp con `aria-label` y calificación por estrellas navegable con teclado.
