@@ -2,89 +2,89 @@
 
 # ☕ Café Rústico
 
-**Multi-page website for an urban specialty coffee shop with a rustic soul.**
-Semantic HTML5, modern CSS3 and vanilla JavaScript: no frameworks, no build dependencies, and designed to load fast even on mobile data.
+**Sitio web de varias páginas para una cafetería urbana de especialidad con alma rústica.**
+HTML5 semántico, CSS3 moderno y JavaScript puro: sin frameworks, sin dependencias de compilación y diseñado para cargar rápido incluso con datos móviles.
 
-🌐 **Live site:** [coffee-rustico.vercel.app](https://coffee-rustico.vercel.app)
+🌐 **Sitio en vivo:** [coffee-rustico.vercel.app](https://coffee-rustico.vercel.app)
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)
-![License: MIT](https://img.shields.io/badge/license-MIT-C48B5A?style=for-the-badge)
+![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-C48B5A?style=for-the-badge)
 
 </div>
 
 ---
 
-## 📑 Contents
+## 📑 Contenido
 
-- [Overview](#-overview)
-- [Pages](#-pages)
-- [Features](#-features)
-- [Performance](#-performance)
-- [Accessibility](#-accessibility)
-- [Form security](#-form-security)
-- [Design system](#-design-system)
-- [Project structure](#-project-structure)
-- [Installation and usage](#-installation-and-usage)
-- [Branches and deployment](#-branches-and-deployment)
-- [License](#-license)
-
----
-
-## 📖 Overview
-
-**Café Rústico** is the frontend of a contemporary coffee shop. It presents the brand identity, a menu organized by category, a reservation system that sends the request straight through **WhatsApp**, and a community reviews section.
-
-The project prioritizes three things: a polished visual experience, **a light page weight** (under 3 MB in total, video included) and accessibility.
+- [Descripción general](#-descripción-general)
+- [Páginas](#-páginas)
+- [Funciones](#-funciones)
+- [Rendimiento](#-rendimiento)
+- [Accesibilidad](#-accesibilidad)
+- [Seguridad del formulario](#-seguridad-del-formulario)
+- [Sistema de diseño](#-sistema-de-diseño)
+- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Instalación y uso](#-instalación-y-uso)
+- [Ramas y despliegue](#-ramas-y-despliegue)
+- [Licencia](#-licencia)
 
 ---
 
-## 🗂 Pages
+## 📖 Descripción general
 
-| Page | File | Content |
+**Café Rústico** es el frontend de una cafetería contemporánea. Presenta la identidad de la marca, un menú organizado por categorías, un sistema de reservaciones que envía la solicitud directamente por **WhatsApp** y una sección de opiniones de la comunidad.
+
+El proyecto prioriza tres cosas: una experiencia visual cuidada, **poco peso de página** (menos de 3 MB en total, video incluido) y accesibilidad.
+
+---
+
+## 🗂 Páginas
+
+| Página | Archivo | Contenido |
 |---|---|---|
-| **Home** | `index.html` | Hero with video, reservations, location with map and footer |
-| **Menu** | `menu.html` | Coffees, cold drinks, desserts and food, with a photo viewer on every product |
-| **Community** | `comunidad.html` | Sample testimonials and a demo form to write a review |
+| **Inicio** | `index.html` | Portada con video, reservaciones, ubicación con mapa y pie de página |
+| **Menú** | `menu.html` | Cafés, bebidas frías, postres y alimentos, con visor de foto en cada producto |
+| **Comunidad** | `comunidad.html` | Testimonios de ejemplo y formulario de demostración para escribir una reseña |
 
 ---
 
-## ✨ Features
+## ✨ Funciones
 
-- **Video hero:** a lightweight video hosted on the site itself, with a mobile version and a poster that paints instantly.
-- **Dynamic navigation bar:** transparent over the hero and solid on scroll; hamburger menu on mobile and a *scrollspy* that highlights the visible section.
-- **Menu by category:** four sections (coffees, cold drinks, desserts and food) with photographic headers.
-- **Product viewer:** all 32 products open a `<dialog>` window with their photo, price, description and preparation details, with no extra buttons: just close. While it is open, the page does not scroll. The photo is downloaded only when it opens or when the cursor hovers over the name, so it does not add to the initial load.
-- **WhatsApp reservations:** the form validates in real time (date, time, phone and email) and builds a message that opens `wa.me` with all the reservation details.
-- **Date and time validation:** past dates are not accepted and, if the reservation is for today, the time must be later than the current one.
-- **Location map:** the Google Maps iframe is inserted with JavaScript so it does not block the initial load.
-- **Community reviews:** collapsible panel with star rating and visual feedback (interface demo, no backend). Visible notices state that the reviews are samples and that the form publishes nothing.
-- **Scroll animations:** reveal effect with `IntersectionObserver` and staggered delays on card groups.
-- **Floating WhatsApp button** for direct contact from any page.
-- **Responsive design** with CSS Grid, Flexbox and custom properties.
+- **Portada con video**: video ligero alojado en el propio sitio, con versión para móvil y un póster que se pinta al instante.
+- **Barra de navegación dinámica**: transparente sobre la portada y sólida al desplazarse; menú hamburguesa en móvil y un *scrollspy* que resalta la sección visible.
+- **Menú por categorías**: cuatro secciones (cafés, bebidas frías, postres y alimentos) con encabezados fotográficos.
+- **Visor de productos**: los 32 productos abren una ventana `<dialog>` con su foto, precio, descripción y detalles de preparación, sin botones de más: solo cerrar. Mientras está abierta, la página no se desplaza. La foto se descarga solo al abrirla o al pasar el cursor sobre el nombre, así que no suma a la carga inicial.
+- **Reservaciones por WhatsApp**: el formulario valida en tiempo real (fecha, hora, teléfono y correo) y arma un mensaje que abre `wa.me` con todos los datos de la reservación.
+- **Validación de fecha y hora**: no se admiten fechas pasadas y, si la reservación es para hoy, la hora debe ser posterior a la actual.
+- **Mapa de ubicación**: el iframe de Google Maps se inserta con JavaScript para no bloquear la carga inicial.
+- **Opiniones de la comunidad**: panel plegable con calificación por estrellas y respuesta visual (demostración de interfaz, sin backend). Hay avisos visibles de que las reseñas son de ejemplo y de que el formulario no publica nada.
+- **Animaciones al desplazarse**: efecto de aparición con `IntersectionObserver` y retrasos escalonados en los grupos de tarjetas.
+- **Botón flotante de WhatsApp** para contacto directo desde cualquier página.
+- **Diseño adaptable** con CSS Grid, Flexbox y propiedades personalizadas.
 
 ---
 
-## ⚡ Performance
+## ⚡ Rendimiento
 
-| Resource | Before | Now |
+| Recurso | Antes | Ahora |
 |---|---|---|
-| Hero video | 16 MB (UHD 2560×1440 from an external CDN) | **2.1 MB** (720p) · **1.1 MB** (480p on mobile) |
-| Hero poster | 137 KB external JPG | **74 KB** local **WebP** |
-| Total weight of `index.html` | > 16 MB | **≈ 2.9 MB** desktop · **≈ 1.9 MB** mobile |
+| Video de portada | 16 MB (UHD 2560×1440 desde una CDN externa) | **2.1 MB** (720p) · **1.1 MB** (480p en móvil) |
+| Póster de portada | JPG externo de 137 KB | **WebP** local de **74 KB** |
+| Peso total de `index.html` | > 16 MB | **≈ 2.9 MB** escritorio · **≈ 1.9 MB** móvil |
 
-Techniques applied:
+Técnicas aplicadas:
 
-- **H.264** video with CRF 26, **no audio track** and `-movflags +faststart` so playback starts before the download finishes.
-- `<source media="(max-width: 768px)">` serves the **854×480** version on small screens.
-- **WebP** poster with `<link rel="preload">` for a fast first paint.
-- Secondary images with `loading="lazy"` and an on-demand map.
-- Icon library pinned to a version and loaded with `defer`.
+- Video **H.264** con CRF 26, **sin pista de audio** y con `-movflags +faststart` para que la reproducción empiece antes de terminar la descarga.
+- `<source media="(max-width: 768px)">` sirve la versión de **854×480** en pantallas pequeñas.
+- Póster **WebP** con `<link rel="preload">` para una primera pintura rápida.
+- Imágenes secundarias con `loading="lazy"` y mapa insertado bajo demanda.
+- Biblioteca de iconos fijada a una versión y cargada con `defer`.
 
 <details>
-<summary><strong>Regenerating the hero videos with ffmpeg</strong></summary>
+<summary><strong>Volver a generar los videos de portada con ffmpeg</strong></summary>
 
 ```bash
 # 720p (desktop)
@@ -102,106 +102,106 @@ ffmpeg -i original.mp4 -an -vf "scale=854:480:flags=lanczos,format=yuv420p" \
 
 ---
 
-## ♿ Accessibility
+## ♿ Accesibilidad
 
-- **`prefers-reduced-motion`**: when enabled, the entrance animations and the floating button animation are turned off. The hero video keeps playing on its own.
-- The hero video is decorative: it loops with no audio and no controls.
-- Semantic HTML (`nav`, `main`, `section`, `footer`) and declared language (`lang="es"`).
-- Validation errors are announced to screen readers with `role="alert"` and `aria-describedby`.
-- Floating WhatsApp button with an `aria-label` and a star rating that can be used with the keyboard.
-- Palette contrast designed for light text over the dark hero overlay.
-
----
-
-## 🛡 Form security
-
-The reservation form has no backend, but it includes client-side protections against spam and bots:
-
-- **Double honeypot**: two invisible fields that only bots fill in; if they have content, the submission is discarded.
-- **Time trap**: rejects forms completed in under 3 seconds.
-- **Submission limit**: one every 45 seconds per browser.
-- **Spam filter**: blocks links and HTML tags in the free-text fields.
-- **Sanitization**: strips `<` and `>` before building the message, which is also encoded with `encodeURIComponent`.
-
-> These measures reduce casual abuse, but they do not replace server-side validation if a backend is added in the future.
+- **`prefers-reduced-motion`**: si la persona lo activa, se apagan las animaciones de entrada y del botón flotante. El video de portada se sigue reproduciendo solo.
+- El video de portada es decorativo: se repite sin audio y sin controles.
+- HTML semántico (`nav`, `main`, `section`, `footer`) e idioma declarado (`lang="es"`).
+- Los errores de validación se anuncian a los lectores de pantalla con `role="alert"` y `aria-describedby`.
+- Botón flotante de WhatsApp con `aria-label` y calificación por estrellas navegable con teclado.
+- Contraste de la paleta pensado para texto claro sobre la capa oscura de la portada.
 
 ---
 
-## 🎨 Design system
+## 🛡 Seguridad del formulario
 
-**Palette** (defined as variables in `css/style.css`):
+El formulario de reservación no tiene backend, pero incluye protecciones del lado del cliente contra spam y bots:
 
-| Variable | Color | Use |
+- **Doble campo trampa (honeypot)**: dos campos invisibles que solo llenan los bots; si tienen contenido, el envío se descarta.
+- **Trampa de tiempo**: rechaza formularios completados en menos de 3 segundos.
+- **Límite de envíos**: uno cada 45 segundos por navegador.
+- **Filtro de spam**: bloquea enlaces y etiquetas HTML en los campos de texto libre.
+- **Limpieza**: quita `<` y `>` antes de armar el mensaje, que además se codifica con `encodeURIComponent`.
+
+> Estas medidas reducen el abuso casual, pero no sustituyen la validación en el servidor si en el futuro se agrega un backend.
+
+---
+
+## 🎨 Sistema de diseño
+
+**Paleta** (definida como variables en `css/style.css`):
+
+| Variable | Color | Uso |
 |---|---|---|
-| `--color-primary` | `#352A22` | Espresso: text and dark backgrounds |
-| `--color-secondary` | `#C48B5A` | Cinnamon: accents and buttons |
-| `--color-surface` | `#EBE5D9` | Latte: surfaces and cards |
-| `--color-bg-light` | `#FCFAED` | Cream: page background |
-| `--color-text-muted` | `#6E5C4C` | Secondary text |
-| `--color-success-sage` | `#3A6B4F` | Success states |
+| `--color-primary` | `#352A22` | Espresso: texto y fondos oscuros |
+| `--color-secondary` | `#C48B5A` | Canela: acentos y botones |
+| `--color-surface` | `#EBE5D9` | Latte: superficies y tarjetas |
+| `--color-bg-light` | `#FCFAED` | Crema: fondo de página |
+| `--color-text-muted` | `#6E5C4C` | Texto secundario |
+| `--color-success-sage` | `#3A6B4F` | Estados de éxito |
 
-**Typefaces** (Google Fonts): **Roboto Slab** for headings, **DM Sans** for body text and **Italiana** as a decorative accent.
+**Tipografías** (Google Fonts): **Roboto Slab** para títulos, **DM Sans** para el texto e **Italiana** como acento decorativo.
 
-**Icons**: [Lucide](https://lucide.dev) and Font Awesome.
+**Iconos**: [Lucide](https://lucide.dev) y Font Awesome.
 
 ---
 
-## 📁 Project structure
+## 📁 Estructura del proyecto
 
 ```text
 coffee-shop/
-├── index.html              # Home: hero, reservations and location
-├── menu.html               # Menu by category with photo viewer
-├── comunidad.html          # Reviews and testimonials
+├── index.html              # Inicio: portada, reservaciones y ubicación
+├── menu.html               # Menú por categorías con visor de fotos
+├── comunidad.html          # Opiniones y testimonios
 ├── css/
-│   ├── style.css           # Global styles, variables and layout
-│   ├── menu.css            # Menu-specific styles
-│   └── animations.css      # Animations and reduced motion
+│   ├── style.css           # Estilos globales, variables y disposición
+│   ├── menu.css            # Estilos propios del menú
+│   └── animations.css      # Animaciones y movimiento reducido
 ├── js/
-│   └── main.js             # Navigation, scroll reveal, reservations, map, reviews and viewer
+│   └── main.js             # Navegación, aparición al desplazar, reservaciones, mapa, reseñas y visor
 ├── public/
 │   ├── cafe_icono.ico
 │   └── assets/
 │       ├── images/
-│       │   ├── hero/       # WebP hero poster
-│       │   ├── logo/       # SVG logo
-│       │   └── menu/       # WebP photos of the 32 products
-│       └── videos/         # Hero video in 720p and 480p
+│       │   ├── hero/       # Póster WebP de la portada
+│       │   ├── logo/       # Logotipo SVG
+│       │   └── menu/       # Fotos WebP de los 32 productos
+│       └── videos/         # Video de portada en 720p y 480p
 └── package.json
 ```
 
 ---
 
-## 🚀 Installation and usage
+## 🚀 Instalación y uso
 
-Requirements: **Git** and **Node.js 18+** (only for the development server).
+Requisitos: **Git** y **Node.js 18+** (solo para el servidor de desarrollo).
 
 ```bash
-# 1. Clone the repository
+# 1. Clonar el repositorio
 git clone https://github.com/jp-software-dev/coffee-shop.git
 cd coffee-shop
 
-# 2. Start the local server with live reload
+# 2. Iniciar el servidor local con recarga automática
 npx live-server
 ```
 
-The site is 100% static: you can also open it with any HTTP server, for example `python -m http.server`.
+El sitio es 100 % estático: también puedes abrirlo con cualquier servidor HTTP, por ejemplo `python -m http.server`.
 
 ---
 
-## 🌐 Branches and deployment
+## 🌐 Ramas y despliegue
 
-| Branch | Use | Vercel |
+| Rama | Uso | Vercel |
 |---|---|---|
-| `main` | Main branch, stable version | Production |
-| `development` | Integrates changes before they reach `main` | Preview |
+| `main` | Rama principal, versión estable | Producción |
+| `development` | Integra los cambios antes de llegar a `main` | Vista previa |
 
-Workflow: changes are made on `development`, reviewed in its preview and then merged into `main`.
+Flujo de trabajo: los cambios se hacen en `development`, se revisan en su vista previa y después se integran a `main`.
 
-The site is published on **Vercel** as a static project, with no build step.
+El sitio se publica en **Vercel** como proyecto estático, sin paso de compilación.
 
 ---
 
-## 📄 License
+## 📄 Licencia
 
-Released under the **MIT** license (declared in `package.json`).
+Distribuido bajo la licencia **MIT**.
