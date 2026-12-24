@@ -8,7 +8,7 @@
     "deploy": "gh-pages -d ."
   },
   "keywords": ["html", "css", "javascript", "cafeteria", "frontend"],
-  "author": "TU_NOMBRE",
+  "author": "Juan Pablo Mercado Arizmendi",
   "license": "MIT",
   "devDependencies": {}
 }
