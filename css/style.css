@@ -383,7 +383,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* Usa la tipografía decorativa dorada para firmar con el nombre del cliente */
-.testimonial-card h4 {
+.testimonial-card h3 {
     font-family: var(--font-accent);
     color: var(--color-secondary);
     font-weight: 400;
@@ -573,7 +573,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* Estiliza los subtítulos de las tarjetas (Ej. "Nuestra Dirección", "Horarios") */
-.info-content h4 {
+.info-content h3 {
     font-family: var(--font-body);
     color: var(--color-primary);
     margin-bottom: 5px;
@@ -603,7 +603,7 @@ img { max-width: 100%; display: block; }
 
 /* Resalta un dato puntual (ej. "Domingo: Cerrado") con el mismo color de acento que ya usan los íconos de estas tarjetas */
 .info-line-accent {
-    color: var(--color-accent);
+    color: #714A2E;
     font-weight: 700;
 }
 
@@ -855,7 +855,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* Aplica un formato de título claro y en mayúsculas a cada columna adicional (ej. "Enlaces") */
-.footer-col h5 {
+.footer-col h3 {
     font-family: var(--font-body);
     color: var(--color-secondary);
     font-size: 0.9rem;
@@ -1009,12 +1009,12 @@ img { max-width: 100%; display: block; }
 .section-subtitle { font-weight: 500; letter-spacing: 0.12em; }
 .testimonial-card p { font-style: normal; }
 .testimonial-card .stars,
-.testimonial-card h4,
+.testimonial-card h3,
 .testimonial-card .quote-icon { color: var(--caramel); }
-.testimonial-card h4 { font-weight: 700; }
+.testimonial-card h3 { font-weight: 700; }
 .testimonial-card { background: linear-gradient(160deg, #33231A 0%, #1F150F 100%); }
 .footer { background-color: #1F150F; }
-.footer .footer-col h5,
+.footer .footer-col h3,
 .footer .footer-links a:hover,
 .footer .social-circle:not([aria-label]):hover,
 .footer .contact-info-list i,
