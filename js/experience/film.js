@@ -214,6 +214,12 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
             if (filling) return;
             filling = true;
             video.pause();
+            if (video.readyState < 2) {
+                await new Promise((resolve) => {
+                    video.addEventListener('loadeddata', resolve, { once: true });
+                    setTimeout(resolve, 8000);
+                });
+            }
             for (let i = 0; i < FRAMES; i++) {
                 if (blobs[i]) continue;
                 await seek((i + 0.5) / FPS);
@@ -232,12 +238,13 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
             };
             video.requestVideoFrameCallback(onFrame);
             video.addEventListener('ended', fillGaps, { once: true });
-            video.addEventListener('loadeddata', () => video.play().catch(fillGaps), { once: true });
         } else {
             video.addEventListener('loadeddata', fillGaps, { once: true });
         }
         video.src = ASSETS.film;
         document.body.appendChild(video);
+        /* Se pide reproducir de inmediato: iOS puede no descargar nada hasta entonces */
+        if ('requestVideoFrameCallback' in video) video.play().catch(fillGaps);
     }
 
     /* Intro: el chorro cae en la taza (segundos 0 → 0.84 en tiempo real) */

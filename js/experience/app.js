@@ -117,10 +117,21 @@ function resize() {
 }
 
 movie.resize();
-movie.cacheFrames();
 
 /* Sin splash si se pide menos movimiento o si se llega a una sección (#reservas, #contacto…) */
 const deepLink = location.hash && location.hash !== '#inicio';
+
+/* La película pesa varios MB: no se baja con ahorro de datos y, al entrar directo
+   a una sección, solo cuando la persona sube hasta ella */
+let cached = false;
+function cacheFilm() {
+    if (cached || navigator.connection?.saveData || film.getBoundingClientRect().bottom <= 0) return;
+    cached = true;
+    window.removeEventListener('scroll', cacheFilm);
+    movie.cacheFrames();
+}
+if (deepLink) window.addEventListener('scroll', cacheFilm, { passive: true });
+else cacheFilm();
 if (reducedMotion || window.scrollY > 20 || deepLink) {
     splash?.remove();
     enter();
