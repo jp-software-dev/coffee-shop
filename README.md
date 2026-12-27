@@ -3,13 +3,14 @@
 # ☕ Café Rústico
 
 **Sitio web de varias páginas para una cafetería urbana de especialidad con alma rústica.**
-HTML5 semántico, CSS3 moderno y JavaScript puro: sin frameworks, sin dependencias de compilación y diseñado para cargar rápido incluso con datos móviles.
+HTML5 semántico, CSS3 moderno, módulos ES y Three.js: con animaciones 3D, una película controlada por el scroll y sin paso de compilación.
 
 🌐 **Sitio en vivo:** [coffee-rustico.vercel.app](https://coffee-rustico.vercel.app)
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![Three.js](https://img.shields.io/badge/three.js-0.170-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)
 ![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-C48B5A?style=for-the-badge)
 
@@ -37,7 +38,7 @@ HTML5 semántico, CSS3 moderno y JavaScript puro: sin frameworks, sin dependenci
 
 **Café Rústico** es el frontend de una cafetería contemporánea. Presenta la identidad de la marca, un menú organizado por categorías, un sistema de reservaciones que envía la solicitud directamente por **WhatsApp** y una sección de opiniones de la comunidad.
 
-El proyecto prioriza tres cosas: una experiencia visual cuidada, **poco peso de página** (menos de 3 MB en total, video incluido) y accesibilidad.
+El inicio es una experiencia 3D en tres partes: un splash de 2 segundos, una película del espresso que avanza con el scroll y un carrusel de cafés de origen en Three.js.
 
 ---
 
@@ -45,7 +46,7 @@ El proyecto prioriza tres cosas: una experiencia visual cuidada, **poco peso de 
 
 | Página | Archivo | Contenido |
 |---|---|---|
-| **Inicio** | `index.html` | Portada con video, reservaciones, ubicación con mapa y pie de página |
+| **Inicio** | `index.html` | Splash, película con scroll, carrusel 3D, reservaciones, ubicación y pie de página |
 | **Menú** | `menu.html` | Cafés, bebidas frías, postres y alimentos, con visor de foto en cada producto |
 | **Comunidad** | `comunidad.html` | Testimonios de ejemplo y formulario de demostración para escribir una reseña |
 
@@ -53,8 +54,10 @@ El proyecto prioriza tres cosas: una experiencia visual cuidada, **poco peso de 
 
 ## ✨ Funciones
 
-- **Portada con video**: video ligero alojado en el propio sitio, con versión para móvil y un póster que se pinta al instante.
-- **Barra de navegación dinámica**: transparente sobre la portada y sólida al desplazarse; menú hamburguesa en móvil y un *scrollspy* que resalta la sección visible.
+- **Splash de entrada**: una gota de café y un chorro en espiral que estalla y deja ver la página (se omite al entrar directo a una sección).
+- **Película con scroll**: video filmado sobre fondo verde y recortado en el navegador con WebGL; el chorro pasa por delante de la navegación.
+- **Etiquetas 3D y carrusel**: barras tipográficas que salen del vórtice y seis bolsas en anillo con línea luminosa; se cambia arrastrando, con clic, con los puntos o con las flechas.
+- **Navegación**: logo centrado con las pestañas debajo; se compacta sobre las secciones de contenido. Un *scrollspy* resalta la sección visible.
 - **Menú por categorías**: cuatro secciones (cafés, bebidas frías, postres y alimentos) con encabezados fotográficos.
 - **Visor de productos**: los 32 productos abren una ventana `<dialog>` con su foto, precio, descripción y detalles de preparación, sin botones de más: solo cerrar. Mientras está abierta, la página no se desplaza. La foto se descarga solo al abrirla o al pasar el cursor sobre el nombre, así que no suma a la carga inicial.
 - **Reservaciones por WhatsApp**: el formulario valida en tiempo real (fecha, hora, teléfono y correo) y arma un mensaje que abre `wa.me` con todos los datos de la reservación.
@@ -69,33 +72,24 @@ El proyecto prioriza tres cosas: una experiencia visual cuidada, **poco peso de 
 
 ## ⚡ Rendimiento
 
-| Recurso | Antes | Ahora |
-|---|---|---|
-| Video de portada | 16 MB (UHD 2560×1440 desde una CDN externa) | **2.1 MB** (720p) · **1.1 MB** (480p en móvil) |
-| Póster de portada | JPG externo de 137 KB | **WebP** local de **74 KB** |
-| Peso total de `index.html` | > 16 MB | **≈ 2.9 MB** escritorio · **≈ 1.9 MB** móvil |
+La experiencia 3D pesa más que la portada anterior. Descargas principales del inicio:
 
-Técnicas aplicadas:
+| Recurso | Peso aproximado |
+|---|---|
+| Película de la sección 1 (CDN externa) | 7.2 MB |
+| Modelo de la bolsa (meshopt + WebP) | 302 KB (original 7.7 MB) |
+| Modelo de la taza (meshopt + WebP) | 265 KB (original 11 MB) |
+| Tipografías locales | 60 KB |
 
-- Video **H.264** con CRF 26, **sin pista de audio** y con `-movflags +faststart` para que la reproducción empiece antes de terminar la descarga.
-- `<source media="(max-width: 768px)">` sirve la versión de **854×480** en pantallas pequeñas.
-- Póster **WebP** con `<link rel="preload">` para una primera pintura rápida.
-- Imágenes secundarias con `loading="lazy"` y mapa insertado bajo demanda.
-- Biblioteca de iconos fijada a una versión y cargada con `defer`.
+- La película, la imagen inicial y la imagen del splash se sirven desde CDN externas; si dejan de estar disponibles, el resto del sitio sigue funcionando.
+- Three.js se carga desde jsDelivr mediante *import map* y las escenas 3D se importan de forma diferida.
+- El ciclo de dibujo solo corre mientras algo se mueve.
 
 <details>
-<summary><strong>Volver a generar los videos de portada con ffmpeg</strong></summary>
+<summary><strong>Volver a comprimir un modelo</strong></summary>
 
 ```bash
-# 720p (desktop)
-ffmpeg -i original.mp4 -an -vf "scale=1280:720:flags=lanczos,format=yuv420p" \
-  -c:v libx264 -preset slow -crf 26 -profile:v high -movflags +faststart \
-  public/assets/videos/hero-720p.mp4
-
-# 480p (mobile)
-ffmpeg -i original.mp4 -an -vf "scale=854:480:flags=lanczos,format=yuv420p" \
-  -c:v libx264 -preset slow -crf 26 -profile:v main -movflags +faststart \
-  public/assets/videos/hero-480p.mp4
+npm run models:optimize -- original.glb public/assets/models/bag.glb --compress meshopt --texture-compress webp --texture-size 1024
 ```
 
 </details>
@@ -104,8 +98,8 @@ ffmpeg -i original.mp4 -an -vf "scale=854:480:flags=lanczos,format=yuv420p" \
 
 ## ♿ Accesibilidad
 
-- **`prefers-reduced-motion`**: si la persona lo activa, se apagan las animaciones de entrada y del botón flotante. El video de portada se sigue reproduciendo solo.
-- El video de portada es decorativo: se repite sin audio y sin controles.
+- **`prefers-reduced-motion`**: sin splash, película ni transiciones; se ve la taza fija y el carrusel ya colocado. En Windows se activa al apagar *Configuración → Accesibilidad → Efectos visuales → Efectos de animación*.
+- El carrusel se maneja también con teclado (flechas y puntos).
 - HTML semántico (`nav`, `main`, `section`, `footer`) e idioma declarado (`lang="es"`).
 - Los errores de validación se anuncian a los lectores de pantalla con `role="alert"` y `aria-describedby`.
 - Botón flotante de WhatsApp con `aria-label` y calificación por estrellas navegable con teclado.
@@ -133,14 +127,15 @@ El formulario de reservación no tiene backend, pero incluye protecciones del la
 
 | Variable | Color | Uso |
 |---|---|---|
-| `--color-primary` | `#352A22` | Espresso: texto y fondos oscuros |
-| `--color-secondary` | `#C48B5A` | Canela: acentos y botones |
-| `--color-surface` | `#EBE5D9` | Latte: superficies y tarjetas |
-| `--color-bg-light` | `#FCFAED` | Crema: fondo de página |
-| `--color-text-muted` | `#6E5C4C` | Texto secundario |
-| `--color-success-sage` | `#3A6B4F` | Estados de éxito |
+| `--linen` | `#F2ECE4` | Fondo de página y escenario |
+| `--linen-dim` | `#D9CEC1` | Escenario antes de encenderse |
+| `--taupe` | `#C8B8A9` | Bordes |
+| `--caramel` | `#C9A27E` | Acentos sobre fondo oscuro |
+| `--mocha` | `#8B5E3C` | Botones y punto activo |
+| `--ink` | `#2F2219` | Texto y navegación |
+| `--head` | `#3B2719` | Titulares |
 
-**Tipografías** (Google Fonts): **Roboto Slab** para títulos, **DM Sans** para el texto e **Italiana** como acento decorativo.
+**Tipografías** (alojadas en el sitio): **Fraunces 800** para titulares, **Manrope** para el texto y **Anton** para las etiquetas 3D.
 
 **Iconos**: [Lucide](https://lucide.dev) y Font Awesome.
 
@@ -156,17 +151,21 @@ coffee-shop/
 ├── css/
 │   ├── style.css           # Estilos globales, variables y disposición
 │   ├── menu.css            # Estilos propios del menú
+│   ├── nav.css             # Navegación compartida
+│   ├── experience.css      # Splash, película y carrusel
+│   ├── fonts.css           # Tipografías locales
 │   └── animations.css      # Animaciones y movimiento reducido
 ├── js/
-│   └── main.js             # Navegación, aparición al desplazar, reservaciones, mapa, reseñas y visor
+│   ├── main.js             # Aparición al desplazar, reservaciones, mapa, reseñas y visor
+│   └── experience/         # app, splash, film, tags, ring y utils
 ├── public/
 │   ├── cafe_icono.ico
 │   └── assets/
 │       ├── images/
-│       │   ├── hero/       # Póster WebP de la portada
 │       │   ├── logo/       # Logotipo SVG
 │       │   └── menu/       # Fotos WebP de los 32 productos
-│       └── videos/         # Video de portada en 720p y 480p
+│       ├── fonts/          # Fraunces, Manrope y Anton
+│       └── models/         # Bolsa y taza en GLB comprimido
 └── package.json
 ```
 
@@ -185,7 +184,7 @@ cd coffee-shop
 npx live-server
 ```
 
-El sitio es 100 % estático: también puedes abrirlo con cualquier servidor HTTP, por ejemplo `python -m http.server`.
+El sitio es 100 % estático, pero usa módulos ES: hay que abrirlo con un servidor HTTP (por ejemplo `python -m http.server`), no con doble clic.
 
 ---
 
