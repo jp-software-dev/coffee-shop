@@ -1,6 +1,6 @@
 /* Película de la sección 1: fondo verde recortado en WebGL y fotogramas controlados por el scroll */
 
-import { clamp, lerp, seg, smooth, knots, loadImage, optimized, reducedMotion, ASSETS } from './utils.js';
+import { clamp, lerp, seg, smooth, knots, loadImage, reducedMotion, ASSETS } from './utils.js';
 
 const FW = 1920, FH = 1080;
 const FPS = 25, FRAMES = 130;
@@ -88,7 +88,7 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
     let state = { ft: 0, streamA: 1 };
     let vortexShift = 0;
 
-    loadImage(optimized(ASSETS.still, 1920)).then((img) => { still = img; draw(); }).catch(() => {});
+    loadImage(ASSETS.still).then((img) => { still = img; draw(); }).catch(() => {});
 
     const nearest = (keys, target) => {
         let best = null;

@@ -24,19 +24,15 @@ export const knots = (list, x) => {
 export const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const smallScreen = window.matchMedia('(max-width: 819px), (orientation: portrait) and (max-width: 1024px)');
 
-const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const asset = (path) => new URL(`../../public/assets/${path}`, import.meta.url).href;
 
 export const ASSETS = {
-    film: CDN + 'hf_20261219_061652_a83848ad-f985-4d9f-a404-dc7ef760ee03.mp4',
-    still: CDN + 'hf_20261219_061538_39776c38-ded0-41e8-b47f-e588d8ae75c7.png',
-    pour: CDN + 'hf_20261218_120031_f4dd9b2e-b4fd-4cba-a27c-e4a0f8d06a8d.png',
-    bag: new URL('../../public/assets/models/bag.glb', import.meta.url).href,
-    cup: new URL('../../public/assets/models/cup.glb', import.meta.url).href
+    film: asset('videos/espresso-film.mp4'),
+    still: asset('images/experience/film-still.webp'),
+    pour: asset('images/experience/pour.webp'),
+    bag: asset('models/bag.glb'),
+    cup: asset('models/cup.glb')
 };
-
-/* Redimensiona y convierte a WebP las imágenes grandes antes de descargarlas */
-export const optimized = (url, width) =>
-    `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(url)}&w=${width}&q=85`;
 
 export const loadImage = (src) => new Promise((resolve, reject) => {
     const img = new Image();

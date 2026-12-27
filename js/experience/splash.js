@@ -1,6 +1,6 @@
 /* Splash de 2.05 s: una gota ámbar, el chorro que la rodea en espiral y el anillo que estalla mostrando la página */
 
-import { clamp, lerp, seg, smooth, knots, loadImage, optimized, ASSETS } from './utils.js';
+import { clamp, lerp, seg, smooth, knots, loadImage, ASSETS } from './utils.js';
 
 const END = 2.05;
 const PHI0 = -Math.PI / 2 - 0.7;
@@ -24,7 +24,7 @@ export function playSplash(canvas, onHandoff) {
     }));
 
     let pour = null;
-    loadImage(optimized(ASSETS.pour, 1280)).then((img) => { pour = img; }).catch(() => {});
+    loadImage(ASSETS.pour).then((img) => { pour = img; }).catch(() => {});
 
     let start = null;
     let handedOff = false;

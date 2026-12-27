@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
-import { clamp, lerp, seg, smooth, eio, eout, knots, reducedMotion, smallScreen, loadImage, optimized, ASSETS } from './utils.js';
+import { clamp, lerp, seg, smooth, eio, eout, knots, reducedMotion, smallScreen, loadImage, ASSETS } from './utils.js';
 
 const STEP = Math.PI / 3;
 const BASE = -266;
@@ -268,7 +268,7 @@ export async function createRing({ section, onNav }) {
     });
 
     const beans = BEANS.map(() => beansBox.appendChild(document.createElement('div')));
-    loadImage(optimized(ASSETS.pour, 2688)).then((img) => {
+    loadImage(ASSETS.pour).then((img) => {
         beans.forEach((b) => { b.style.backgroundImage = `url("${img.src}")`; });
     }).catch(() => {});
 
