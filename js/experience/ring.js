@@ -236,6 +236,8 @@ export async function createRing({ section, onNav }) {
 
     const view = { spin: 0, labels: 0, nav: 0, ctaLine: 0, warm: 0 };
     const landed = () => q >= 0.995;
+    /* Visible: ya empezó el revelado y la sección no ha salido por arriba */
+    const onScreen = () => q > 0 && section.getBoundingClientRect().bottom > section.clientHeight * 0.25;
 
     /* Puntos de la página: etiquetas curvas, paginador y granos */
     const NS = 'http://www.w3.org/2000/svg';
@@ -405,7 +407,7 @@ export async function createRing({ section, onNav }) {
         section.style.clipPath = clip;
 
         if (tr >= 8.30) onNav(view.nav);
-        if (q > 0) renderer.render(scene, camera);
+        if (onScreen()) renderer.render(scene, camera);
     }
 
     /* Un solo ciclo que corre únicamente mientras algo se mueve */
@@ -428,8 +430,7 @@ export async function createRing({ section, onNav }) {
         if (move) stepMove(dt);
         apply();
 
-        const onScreen = q > 0 && section.getBoundingClientRect().bottom > 0;
-        if (L !== goal || move || (onScreen && !reducedMotion && tr >= 8.70)) request();
+        if (L !== goal || move || (onScreen() && !reducedMotion && tr >= 8.70)) request();
         else last = null;
     }
 
@@ -490,7 +491,7 @@ export async function createRing({ section, onNav }) {
     });
     canvas.addEventListener('pointercancel', () => { drag = null; });
     window.addEventListener('keydown', (e) => {
-        if (e.target.closest?.('input, textarea, select')) return;
+        if (e.target.closest?.('input, textarea, select') || !onScreen()) return;
         if (e.key === 'ArrowLeft') go(-1);
         else if (e.key === 'ArrowRight') go(1);
     });
