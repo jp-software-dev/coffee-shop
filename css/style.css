@@ -1,31 +1,38 @@
-/* TIPOGRAFÍAS */
-
-/* Importa las fuentes externas utilizadas en el proyecto desde Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=DM+Sans:wght@300;400;700&family=Italiana&display=swap');
+/* TIPOGRAFÍAS (ver fonts.css) */
+@import url('fonts.css');
 
 
 /* VARIABLES GLOBALES */
 
 /* Define la paleta de colores, fuentes y efectos globales para mantener consistencia */
 :root {
-    --color-primary:       #352A22;
-    --color-secondary:     #C48B5A;
-    --color-accent:        #C48B5A;
-    --color-surface:       #EBE5D9;
-    --color-bg-light:      #FCFAED;
-    --color-paper:         #EBE5D9;
-    --color-text-light:    #FFFFFF;
-    --color-text-dark:     #352A22;
-    --color-text-muted:    #6E5C4C;
-    --color-border:        #D9CBB4;
+    /* Paleta "linen & ember" */
+    --linen: #F2ECE4;
+    --linen-dim: #D9CEC1;
+    --taupe: #C8B8A9;
+    --caramel: #C9A27E;
+    --mocha: #8B5E3C;
+    --ink: #2F2219;
+    --head: #3B2719;
+
+    --color-primary:       var(--ink);
+    --color-secondary:     var(--mocha);
+    --color-accent:        var(--mocha);
+    --color-surface:       #EAE2D8;
+    --color-bg-light:      var(--linen);
+    --color-paper:         #EAE2D8;
+    --color-text-light:    #F2ECE4;
+    --color-text-dark:     var(--ink);
+    --color-text-muted:    #6B5443;
+    --color-border:        var(--taupe);
     --color-success-sage:  #3A6B4F;
-    --font-display: 'Roboto Slab', serif;
-    --font-body: 'DM Sans', sans-serif;
-    --font-accent: 'Italiana', serif;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
+    --font-accent: 'Manrope', system-ui, sans-serif;
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    /* Curva "expo-out" reservada para hovers de botones e imágenes: arranca rápido y frena con suavidad, sin rebotes ni saltos bruscos */
-    --ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
-    --shadow-soft: 0 8px 24px rgba(53, 42, 34, 0.08);
+    /* Curva "expo-out" reservada para hovers de botones e imágenes: arranca rápido y frena con suavidad */
+    --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-soft: 0 8px 24px rgba(47, 34, 25, 0.08);
 }
 
 
@@ -49,6 +56,7 @@ body {
     background-color: var(--color-bg-light);
     color: var(--color-text-dark);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     width: 100%;
     position: relative;
@@ -114,189 +122,6 @@ img { max-width: 100%; display: block; }
 }
 
 
-/* NAVBAR */
-
-/* Fija la barra de navegación en la parte superior. Sólida y visible desde el primer instante por defecto (todas las páginas excepto Menú) */
-.navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-    padding: 15px 0;
-    background-color: var(--color-primary);
-    box-shadow: var(--shadow-soft);
-    transition: var(--transition-smooth);
-}
-
-/* Header dinámico: arranca transparente/invisible sobre el hero (video o imagen) y se solidifica al hacer scroll (usado en index.html y menu.html) */
-.navbar-dynamic {
-    background-color: transparent;
-    box-shadow: none;
-    padding: 25px 0;
-}
-
-.navbar-dynamic.scrolled {
-    background-color: var(--color-primary);
-    padding: 15px 0;
-    box-shadow: var(--shadow-soft);
-}
-
-/* Mantiene el fondo oscuro cuando el menú móvil está desplegado, incluso sobre el header dinámico de Menú */
-.navbar.menu-open {
-    background-color: var(--color-primary);
-    box-shadow: var(--shadow-soft);
-}
-
-/* Distribuye el logotipo y la lista de navegación en extremos opuestos */
-.navbar .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* Agrupa el ícono y el texto del logotipo de forma horizontal */
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-/* Aplica la fuente decorativa y tamaño grande al nombre del logotipo */
-.logo span {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--color-text-light);
-}
-
-/* Organiza los enlaces de navegación en línea con espaciado entre ellos */
-.nav-links {
-    display: flex;
-    gap: 35px;
-}
-
-/* Establece el tamaño, grosor y color claro a los enlaces del menú principal */
-.nav-links a {
-    position: relative;
-    display: inline-block;
-    padding-bottom: 6px;
-    color: var(--color-text-light);
-    font-weight: 500;
-    font-size: 0.95rem;
-    letter-spacing: 1px;
-    transition: color 0.3s ease, font-weight 0.3s ease;
-}
-
-/* Línea inferior indicadora: nace en 0 y se expande desde la izquierda con una curva elegante */
-.nav-links a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    background-color: var(--color-secondary);
-    transition: width 0.45s var(--ease-luxury);
-}
-
-/* Estado hover y estado activo (sección visible en pantalla o página actual) comparten el mismo tratamiento visual */
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--color-secondary);
-    font-weight: 700;
-}
-
-.nav-links a:hover::after,
-.nav-links a.active::after {
-    width: 100%;
-}
-
-/* Oculta por defecto el botón tipo hamburguesa en pantallas de escritorio */
-.mobile-toggle {
-    display: none;
-    cursor: pointer;
-    color: var(--color-text-light);
-    font-size: 1.5rem;
-    background: transparent;
-    border: none;
-}
-
-
-/* HERO */
-
-/* Configura la sección principal para cubrir toda la pantalla verticalmente */
-.hero {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: var(--color-text-light);
-    position: relative;
-    overflow: hidden;
-}
-
-/* Posiciona el video de fondo en la capa más profunda, cubriendo toda el área */
-.hero-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-    pointer-events: none; /* sin menú contextual ni controles sobre el video */
-}
-
-/* Agrega un degradado oscuro semitransparente sobre el video para mejorar la lectura */
-.hero-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(rgba(53, 42, 34, 0.5), rgba(53, 42, 34, 0.8));
-    z-index: -1;
-}
-
-/* Contiene el texto y botones principales, colocándolos encima de los fondos */
-.hero-content {
-    max-width: 900px;
-    z-index: 1;
-    padding-top: 100px;
-}
-
-/* Ajusta el título de bienvenida a un tamaño muy grande */
-.hero h1 {
-    font-size: 5rem;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-}
-
-/* Aplica estilo decorativo cursivo y color dorado al eslogan de la marca */
-.hero .slogan {
-    font-family: var(--font-accent);
-    font-size: 2.2rem;
-    color: var(--color-secondary);
-    margin-bottom: 1.5rem;
-}
-
-/* Define la tipografía fina y semi transparente para la descripción de portada */
-.hero p {
-    font-size: 1.25rem;
-    margin-bottom: 3rem;
-    font-weight: 300;
-    opacity: 0.9;
-}
-
-/* Centra los botones de acción y los separa ligeramente de forma horizontal */
-.hero-btns {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-}
-
-
 /* BOTONES */
 
 /* Configura la estructura base, relleno, curvatura y animaciones de cualquier botón */
@@ -311,51 +136,28 @@ img { max-width: 100%; display: block; }
     transition: transform 0.5s var(--ease-luxury), box-shadow 0.5s var(--ease-luxury), background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-/* Estilo para el botón principal: degradado terracota sólido, texto claro y resplandor de énfasis (jerarquía #1) */
+/* Botón principal: píldora con borde mocha que se rellena al interactuar */
 .btn-primary {
-    background: linear-gradient(135deg, var(--color-accent), #916743);
-    color: var(--color-text-light);
-    border: none;
-    font-weight: 700;
-    box-shadow: 0 10px 25px rgba(196, 139, 90, 0.35);
+    background: var(--mocha);
+    color: var(--linen);
+    border: 1.6px solid var(--mocha);
+    font-weight: 600;
 }
 
-/* Intensifica el resplandor y eleva el botón principal al interactuar */
 .btn-primary:hover {
-    background: linear-gradient(135deg, #916743, var(--color-accent));
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba(196, 139, 90, 0.5);
+    box-shadow: 0 0 0 5px rgba(201, 162, 126, 0.28);
+    transform: translateY(-2px);
 }
 
-/* Estado deshabilitado (ej. hora de reserva inválida): apaga el degradado y bloquea el hover para que se lea como no interactivo */
 .btn-primary:disabled {
-    background: #BCAAA4;
+    background: var(--taupe);
+    border-color: var(--taupe);
     box-shadow: none;
     cursor: not-allowed;
     opacity: 0.7;
 }
 
-.btn-primary:disabled:hover {
-    background: #BCAAA4;
-    transform: none;
-    box-shadow: none;
-}
-
-/* Estilo para el botón secundario: contorno fino y translúcido, deliberadamente más discreto (jerarquía #2) */
-.btn-outline {
-    background-color: transparent;
-    color: var(--color-text-light);
-    border: 1.5px solid rgba(255, 255, 255, 0.5);
-    font-weight: 500;
-}
-
-/* Rellena ligeramente el botón secundario y aclara su borde al pasar el cursor, sin competir con el primario */
-.btn-outline:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: var(--color-text-light);
-    color: var(--color-text-light);
-    transform: translateY(-3px);
-}
+.btn-primary:disabled:hover { transform: none; box-shadow: none; }
 
 /* Ajusta la alineación del ícono de WhatsApp dentro de un botón para que cuadre con el texto */
 .wa-icon-inline {
@@ -1169,110 +971,8 @@ img { max-width: 100%; display: block; }
     }
 }
 
-/* Entre 769px y 992px el logo se partía en dos líneas: se compacta el navbar */
-@media screen and (min-width: 769px) and (max-width: 992px) {
-    .nav-links { gap: 18px; }
-    .logo span { font-size: 1.4rem; white-space: nowrap; }
-}
-
 /* Tablet portrait (Dispositivos pequeños y tablets verticales, hasta 768px) */
 @media screen and (max-width: 768px) {
-    /* Acorta el relleno vertical del menú fijo superior */
-    .navbar { padding: 15px 0; }
-
-    /* SOLUCIÓN 1: El logo debe tener un z-index MENOR que el panel lateral para no sobreponerse */
-    .logo {
-        position: relative;
-        z-index: 1000;
-    }
-
-    /* Panel lateral derecho que ocupa solo el 60% del ancho */
-    .nav-links {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 0;
-        right: -60%; /* Oculto fuera de la pantalla a la derecha */
-        left: auto; /* Reinicia el valor left por si se heredó */
-        width: 60%; /* Solo el 60% del ancho de la pantalla */
-        height: 100vh;
-        background-color: var(--color-primary); 
-        justify-content: flex-start; /* Alinea hacia arriba */
-        align-items: flex-start; /* Alinea los enlaces a la izquierda dentro del panel */
-        padding: 100px 30px; /* Reduje el padding lateral un poco para dar más espacio a las líneas largas */
-        text-align: left;
-        gap: 15px; /* Reducimos el gap base porque el padding interno de cada <a> dará el espacio real */
-        z-index: 1005; /* MAYOR que el logo (1000) para cubrirlo perfectamente */
-        
-        /* Animación de deslizamiento */
-        opacity: 1; 
-        visibility: visible;
-        transition: right 0.4s ease-in-out;
-        border-top: none;
-    }
-
-    /* Clase enlazada con JavaScript para revelar el menú deslizando desde la derecha.
-       La sombra solo se aplica abierto: con el panel oculto se asomaba en el borde derecho */
-    .nav-links.mobile-active {
-        right: 0;
-        box-shadow: -5px 0 20px rgba(0,0,0,0.3);
-    }
-
-    /* Ajusta el ancho de los ítems de la lista para que ocupen todo el ancho disponible del menú */
-    .nav-links li { width: 100%; }
-    
-    /* SOLUCIÓN 2: Diseño Podología - Enlaces en bloque, texto limpio y línea súper larga */
-    .nav-links a {
-        display: block; /* Obliga al enlace a usar el 100% de la columna */
-        width: 100%;
-        padding: 15px 0; /* Padding amplio para facilitar toque en móviles y espaciar opciones */
-        font-family: var(--font-body); /* Tipografía Sans-serif limpia y clínica */
-        font-size: 1.25rem; /* Tamaño más estético y controlado */
-        font-weight: 400; /* Letra más delgada */
-        color: var(--color-surface); /* Color inactivo suave */
-        letter-spacing: 1.5px; /* Espaciado premium entre letras */
-        border-bottom: none;
-        position: relative;
-        transition: color 0.3s ease;
-    }
-
-    /* Color activo de la pestaña seleccionada o hover */
-    .nav-links a:hover,
-    .nav-links a.active {
-        color: var(--color-secondary); /* Dorado */
-    }
-
-    /* Borra cualquier línea por defecto heredada (opcional pero seguro) */
-    .nav-links li:last-child a { border-bottom: none; }
-
-    /* Crea la línea dorada delgada que simulará el borde inferior moderno */
-    .nav-links a::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 0;
-        height: 1px; /* Línea estilizada súper fina de 1px */
-        background-color: var(--color-secondary);
-        transition: width 0.3s ease;
-    }
-
-    /* Despliega la línea dorada. Al estar el <a> en display: block, ocupará todo el ancho de la barra */
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-        width: 100%;
-    }
-
-    /* Activa visualmente el botón y asegura que quede por encima de absolutamente todo */
-    .mobile-toggle { 
-        display: block; 
-        z-index: 1010; /* MAYOR que el nav-links (1005) para asegurar el cierre (X) */
-        position: relative; 
-    }
-
-    /* Achica el encabezado masivo de la portada de inicio */
-    .hero h1 { font-size: 3.5rem; }
-
     /* Fuerza que cada fila del formulario contenga solo una entrada que ocupe todo el ancho */
     .form-row { grid-template-columns: 1fr; }
 
@@ -1284,18 +984,6 @@ img { max-width: 100%; display: block; }
 @media screen and (max-width: 576px) {
     /* Reduce la tipografía genérica de los títulos de todas las secciones */
     .section-title { font-size: 2.5rem; }
-
-    /* Vuelve a disminuir el título frontal para no ocupar demasiadas líneas de la pantalla */
-    .hero h1 { font-size: 2.5rem; }
-
-    /* Disminuye el tamaño de la fuente secundaria bajo el título base */
-    .hero .slogan { font-size: 1.8rem; }
-
-    /* Alinea en formato de columna vertical los botones de acción iniciales de la pantalla */
-    .hero-btns {
-        flex-direction: column;
-        padding: 0 20px;
-    }
 
     /* Expande los botones generales para utilizar absolutamente todo el ancho táctil que exista */
     .btn { width: 100%; }
@@ -1324,3 +1012,32 @@ img { max-width: 100%; display: block; }
 }
 .demo-notice svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--color-accent); }
 .demo-notice--form { display: flex; margin: 0 0 1.25rem; max-width: none; justify-content: center; text-align: center; }
+
+/* ===== Acabado "linen & ember" de las secciones ===== */
+.section-title {
+    color: var(--head);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.002em;
+}
+.section-subtitle { font-weight: 500; letter-spacing: 0.12em; }
+.testimonial-card p { font-style: normal; }
+.testimonial-card .stars,
+.testimonial-card h4,
+.testimonial-card .quote-icon { color: var(--caramel); }
+.testimonial-card h4 { font-weight: 700; }
+.testimonial-card { background: linear-gradient(160deg, #33231A 0%, #1F150F 100%); }
+.footer { background-color: #1F150F; }
+.footer .footer-col h5,
+.footer .footer-links a:hover,
+.footer .social-circle:not([aria-label]):hover,
+.footer .contact-info-list i,
+.footer .contact-info-list svg { color: var(--caramel); }
+.footer-links a,
+.contact-info-list li,
+.footer-brand p,
+.footer-bottom p { color: var(--taupe); }
+.badge-est { color: var(--linen); font-weight: 700; }
+.reservation-card,
+.info-card,
+.map-wrapper { border-radius: 24px; }
