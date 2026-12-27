@@ -11,57 +11,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* 2. LÓGICA DEL NAVBAR */
-    
-    /* Selecciona la barra de navegación principal */
+
+    /* En las páginas interiores la barra se compacta al bajar. En el inicio la controla js/experience */
     const navbar = document.getElementById('navbar');
-    
-    /* Escucha el evento de desplazamiento y aplica o quita la clase 'scrolled' si se baja más de 50px */
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) navbar.classList.add('scrolled');
-        else navbar.classList.remove('scrolled');
-        
-        /* Cierra el menú móvil al navegar (hacer scroll hacia arriba o abajo) */
-        if (navLinks && navLinks.classList.contains('mobile-active')) {
-            closeMobileMenu();
-        }
-    }, { passive: true });
-
-    /* Selecciona los elementos del menú móvil: el botón, el contenedor de enlaces y los enlaces individuales */
-    const mobileToggle = document.getElementById('mobile-toggle');
-    const navLinks = document.getElementById('nav-links');
-    const links = document.querySelectorAll('.nav-links a');
-
-    /* Lucide sustituye el <i> por un <svg>, así que para cambiar de ícono se vuelve a insertar el <i> */
-    const setToggleIcon = (name) => {
-        if (typeof lucide === 'undefined') return;
-        mobileToggle.innerHTML = `<i data-lucide="${name}"></i>`;
-        lucide.createIcons();
-    };
-
-    /* Alterna el menú mobile: muestra/oculta el dropdown y cambia el ícono (menú a x) */
-    const toggleMobileMenu = () => {
-        const isOpen = navLinks.classList.toggle('mobile-active');
-        navbar.classList.toggle('menu-open', isOpen);
-        mobileToggle.setAttribute('aria-expanded', isOpen);
-
-        setToggleIcon(isOpen ? 'x' : 'menu');
-    };
-
-    /* Fuerza el cierre del menú móvil y reinicia sus íconos a su estado original */
-    const closeMobileMenu = () => {
-        navLinks.classList.remove('mobile-active');
-        navbar.classList.remove('menu-open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        setToggleIcon('menu');
-    };
-
-    /* Si existen los elementos del menú móvil, asigna los eventos de clic al botón y a cada enlace */
-    if (mobileToggle && navLinks) {
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileToggle.addEventListener('click', toggleMobileMenu);
-        links.forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
-        });
+    if (navbar && !document.querySelector('.film')) {
+        const compact = () => navbar.classList.toggle('is-compact', window.scrollY > 50);
+        window.addEventListener('scroll', compact, { passive: true });
+        compact();
     }
 
     /* 3. ANIMACIONES FLUIDAS (Scroll reveal) */
