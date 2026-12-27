@@ -1,0 +1,24 @@
+/* Tipografías alojadas en el propio sitio (subconjunto latino) */
+@font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('../public/assets/fonts/fraunces-800.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('../public/assets/fonts/manrope.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Anton';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../public/assets/fonts/anton-400.woff2') format('woff2');
+}
