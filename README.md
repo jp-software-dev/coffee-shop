@@ -76,12 +76,13 @@ La experiencia 3D pesa más que la portada anterior. Descargas principales del i
 
 | Recurso | Peso aproximado |
 |---|---|
-| Película de la sección 1 (CDN externa) | 7.2 MB |
+| Película de la sección 1 | 7.2 MB |
 | Modelo de la bolsa (meshopt + WebP) | 302 KB (original 7.7 MB) |
 | Modelo de la taza (meshopt + WebP) | 265 KB (original 11 MB) |
 | Tipografías locales | 60 KB |
 
-- La película, la imagen inicial y la imagen del splash se sirven desde CDN externas; si dejan de estar disponibles, el resto del sitio sigue funcionando.
+- La película y las imágenes se alojan en el sitio. La película no se descarga con ahorro de datos ni al entrar directo a una sección, salvo que se suba hasta ella.
+- `vercel.json` define la caché de los recursos y cabeceras básicas de seguridad.
 - Three.js se carga desde jsDelivr mediante *import map* y las escenas 3D se importan de forma diferida.
 - El ciclo de dibujo solo corre mientras algo se mueve.
 
@@ -165,7 +166,9 @@ coffee-shop/
 │       │   ├── logo/       # Logotipo SVG
 │       │   └── menu/       # Fotos WebP de los 32 productos
 │       ├── fonts/          # Fraunces, Manrope y Anton
-│       └── models/         # Bolsa y taza en GLB comprimido
+│       ├── models/         # Bolsa y taza en GLB comprimido
+│       └── videos/         # Película del espresso
+├── vercel.json             # Caché y cabeceras
 └── package.json
 ```
 
