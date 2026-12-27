@@ -1,13 +1,15 @@
 {
   "name": "cafe-rustico",
-  "version": "1.0.0",
-  "description": "Sitio web frontend para cafetería moderna con toque rústico",
+  "version": "2.0.0",
+  "description": "Sitio web de cafetería de especialidad con animaciones 3D (Three.js) y película controlada por scroll",
   "main": "index.html",
+  "type": "module",
   "scripts": {
-    "start": "live-server",
+    "start": "npx --yes live-server",
+    "models:optimize": "npx --yes @gltf-transform/cli@4 optimize",
     "deploy": "gh-pages -d ."
   },
-  "keywords": ["html", "css", "javascript", "cafeteria", "frontend"],
+  "keywords": ["html", "css", "javascript", "threejs", "webgl", "cafeteria", "frontend"],
   "author": "Juan Pablo Mercado Arizmendi",
   "license": "MIT",
   "devDependencies": {}
