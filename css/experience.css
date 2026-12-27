@@ -219,6 +219,11 @@ body { overflow-x: clip; }
 .ring-cta:focus-visible,
 .ring-pager button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
+/* Teléfono en horizontal: el carrusel se ajusta a la altura real */
+@media (orientation: landscape) and (max-height: 559px) {
+    .ring { min-height: 0; }
+}
+
 /* ---------- Contenido posterior ---------- */
 main > .section,
 .footer { position: relative; z-index: 3; }

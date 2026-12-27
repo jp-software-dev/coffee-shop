@@ -162,6 +162,12 @@
     .is-compact .nav-tools { right: 16px; top: 14px; }
 }
 
+/* Pantallas de 320 px: las seis pestañas deben caber en una fila */
+@media (max-width: 359px) {
+    .site-nav .nav-links,
+    .is-compact .nav-links { gap: 7px; font-size: 11px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .site-nav .nav-links a::after { transition: none; }
 }
