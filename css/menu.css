@@ -6,7 +6,7 @@
     top: 0;
     z-index: 100;
     width: 100%;
-    background-color: rgba(252, 250, 237, 0.95);
+    background-color: rgba(242, 236, 228, 0.95);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--color-border);
@@ -82,12 +82,11 @@
 
 /* Estilo del título principal de la cabecera, tamaño grande en itálica */
 .menu-header h1 {
-    font-size: 4.5rem;
-    line-height: 1;
+    font-size: 5.5rem;
+    line-height: 0.9;
     margin-bottom: 1.5rem;
-    font-style: italic;
-    color: var(--color-primary);
-    text-transform: lowercase;
+    color: var(--head);
+    text-transform: uppercase;
 }
 
 /* Alineación central para el ícono separador decorativo */
@@ -195,7 +194,7 @@
 
 /* Color de fondo alternativo para la caja del título dependiendo del tema o sección */
 .alternate-bg .category-title-box {
-    background-color: rgba(235, 229, 217, 0.98);
+    background-color: rgba(234, 226, 216, 0.98);
 }
 
 /* Estilo del texto del título dentro de la caja de categoría */
@@ -250,7 +249,7 @@
 /* Línea punteada que conecta el nombre del producto con su precio */
 .leader-dots {
     flex-grow: 1;
-    border-bottom: 2px dotted rgba(196, 139, 90, 0.4);
+    border-bottom: 2px dotted rgba(139, 94, 60, 0.4);
     margin-bottom: 0.5rem;
 }
 
@@ -264,8 +263,7 @@
 .item-desc {
     color: var(--color-text-muted);
     margin-top: 0.65rem;
-    font-weight: 300;
-    font-style: italic;
+    font-weight: 400;
     font-size: 1.05rem;
     max-width: 90%;
     /* MEJORA: Altura mínima para estandarizar el espacio vertical aunque la descripción sea corta */
@@ -424,7 +422,7 @@
     align-items: center;
     gap: 0.5rem;
     color: inherit;
-    border-bottom: 2px solid rgba(196, 139, 90, 0.45);
+    border-bottom: 2px solid rgba(139, 94, 60, 0.45);
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 .item-photo-link i, .item-photo-link svg {
@@ -451,7 +449,7 @@ html:has(.photo-dialog[open]) { overflow: hidden; }
     max-height: 92vh; max-height: 92dvh;
     background: var(--color-bg-light);
     border-radius: 20px; overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(196, 139, 90, 0.35);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(139, 94, 60, 0.35);
 }
 
 .photo-frame {
@@ -471,7 +469,7 @@ html:has(.photo-dialog[open]) { overflow: hidden; }
 /* Sombra interior suave que funde la foto con la tarjeta */
 .photo-frame::after {
     content: ""; position: absolute; inset: auto 0 0 0; height: 70px; pointer-events: none;
-    background: linear-gradient(to top, rgba(252, 250, 237, 0.95), rgba(252, 250, 237, 0));
+    background: linear-gradient(to top, rgba(242, 236, 228, 0.95), rgba(242, 236, 228, 0));
 }
 
 .photo-body {
@@ -480,21 +478,21 @@ html:has(.photo-dialog[open]) { overflow: hidden; }
     border-top: 3px solid transparent;
 }
 .photo-category {
-    margin: 0 0 0.35rem; font: 700 0.72rem/1 'DM Sans', sans-serif;
+    margin: 0 0 0.35rem; font: 700 0.72rem/1 var(--font-body);
     letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent);
 }
 .photo-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .photo-title-row h2 {
-    margin: 0; font: 700 1.65rem/1.15 'Roboto Slab', serif; color: var(--color-primary);
+    margin: 0; font: 700 1.65rem/1.15 var(--font-display); color: var(--color-primary);
 }
-.photo-price { font: 400 1.6rem/1 'Italiana', serif; color: var(--color-accent); white-space: nowrap; }
+.photo-price { font: 800 1.6rem/1 var(--font-display); color: var(--color-accent); white-space: nowrap; }
 .photo-desc {
-    margin: 0.7rem 0 0; font: italic 300 1.02rem/1.55 'DM Sans', sans-serif; color: var(--color-text-muted);
+    margin: 0.7rem 0 0; font: 400 1.02rem/1.55 var(--font-body); color: var(--color-text-muted);
 }
 .photo-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 0; padding: 0; }
 .photo-tags li {
-    font: 500 0.82rem/1 'DM Sans', sans-serif; color: var(--color-primary);
-    background: var(--color-surface); border: 1px solid rgba(196, 139, 90, 0.4);
+    font: 500 0.82rem/1 var(--font-body); color: var(--color-primary);
+    background: var(--color-surface); border: 1px solid rgba(139, 94, 60, 0.4);
     padding: 0.5rem 0.85rem; border-radius: 999px;
 }
 .photo-tags li::before { content: "✦"; color: var(--color-accent); margin-right: 0.45rem; font-size: 0.7rem; }
