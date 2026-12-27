@@ -49,6 +49,8 @@ function update() {
     if (rect.bottom > 0) {
         const shift = movie.render(t, q, q > 0 ? tr : t);
         tags?.render(q > 0 ? tr : t, shift);
+    } else {
+        movie.clearStream();
     }
     ring?.setProgress(q, tr);
 

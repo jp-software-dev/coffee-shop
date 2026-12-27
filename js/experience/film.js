@@ -274,5 +274,11 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         return vortexShift;
     }
 
-    return { render, resize, startIntro, cacheFrames };
+    /* Con la película fuera de pantalla no debe quedar el chorro sobre la navegación */
+    function clearStream() {
+        state.streamA = 0;
+        streamCtx.clearRect(0, 0, streamCanvas.width, streamCanvas.height);
+    }
+
+    return { render, resize, startIntro, cacheFrames, clearStream };
 }
