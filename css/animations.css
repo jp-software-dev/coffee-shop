@@ -84,19 +84,6 @@
     margin-top: 6px;
 }
 
-/* Entrada Hero */
-
-/* Fotogramas clave para una animación de entrada larga desde abajo hacia arriba */
-@keyframes fadeInUpLarge {
-    from { opacity: 0; transform: translateY(60px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* Ejecuta la animación de entrada larga en el contenido principal de la cabecera (Hero) al cargar */
-.hero-content {
-    animation: fadeInUpLarge 1.4s cubic-bezier(0.2, 0, 0.2, 1) forwards;
-}
-
 /* BOTÓN FLOTANTE WHATSAPP (ANIMADO 24/7) */
 
 /* Estiliza y fija el botón en la esquina inferior derecha, aplicándole la animación de latido infinita */
@@ -150,17 +137,10 @@
 @media (prefers-reduced-motion: reduce) {
     .reveal,
     .slide-in-right,
-    .menu-card.fade-in,
-    .hero-content {
+    .menu-card.fade-in {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
-    }
-
-    /* Hero: el póster queda de fondo mientras carga el video */
-    .hero {
-        isolation: isolate; /* mantiene el overlay (z-index: -1) por encima de este fondo */
-        background: url('../public/assets/images/hero/hero-poster.webp') center / cover no-repeat;
     }
 }
