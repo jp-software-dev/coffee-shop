@@ -617,20 +617,6 @@ img { max-width: 100%; display: block; }
     overflow: hidden;
 }
 
-/* Añade una textura sutil e invisible con forma de patrones al fondo de la sección */
-.houndstooth-bg {
-    background-image: url('https://cdn.jsdelivr.net/npm/game-icons-transparent@latest/svgs/lorc/hound.svg');
-    background-size: 100px;
-    opacity: 0.03;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    filter: sepia(1) saturate(2);
-}
-
 /* Contenedor principal que une visualmente la imagen promocional y el formulario web */
 .reservation-card {
     background: var(--color-paper);
