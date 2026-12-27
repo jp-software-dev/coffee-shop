@@ -1,0 +1,259 @@
+/* Experiencia del inicio: splash, película con scroll y carrusel 3D */
+
+/* "clip" evita el desbordamiento sin romper position: sticky */
+body { overflow-x: clip; }
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+#splash {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1100;
+    pointer-events: none;
+    background: #1C130E;
+}
+
+#streamCanvas {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 21;
+    pointer-events: none;
+}
+
+/* ---------- Sección 1: película ---------- */
+.film { position: relative; height: 500vh; }
+
+.film-stage {
+    --u: min(100vw / 1440, 100vh / 668);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--linen);
+}
+
+.film-canvas,
+.tags-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.tags-canvas { z-index: 3; opacity: 0; pointer-events: none; }
+
+.outline-word {
+    position: absolute;
+    z-index: 1;
+    left: 3.1%;
+    top: 36.7%;
+    font-weight: 500;
+    font-size: calc(236 * var(--u));
+    line-height: 0.75;
+    color: transparent;
+    -webkit-text-stroke: calc(1.3 * var(--u)) rgba(139, 94, 60, 0.72);
+    transform-origin: 30% 50%;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+.headline {
+    position: absolute;
+    z-index: 2;
+    left: calc(50% + 245 * var(--u));
+    top: calc(50% - 176 * var(--u));
+    color: var(--head);
+    white-space: nowrap;
+}
+
+.headline h1 {
+    font-size: calc(95 * var(--u));
+    font-weight: 800;
+    line-height: 0.885;
+    letter-spacing: -0.002em;
+    text-transform: uppercase;
+}
+
+.headline h1 span { display: block; }
+
+.headline .spec {
+    margin: calc(31 * var(--u)) 0 0 calc(2 * var(--u));
+    font-weight: 500;
+    font-size: max(11px, calc(30.5 * var(--u)));
+    letter-spacing: 0.04em;
+    word-spacing: 0.28em;
+}
+
+/* ---------- Sección 2: carrusel ---------- */
+.ringwrap {
+    position: relative;
+    z-index: 2;
+    height: 200vh;
+    margin-top: -200vh;
+    pointer-events: none;
+}
+
+.ring {
+    --r: 1px;
+    --ox: 0px;
+    --oy: 0px;
+    --bean: 0.55;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+    pointer-events: auto;
+    background: var(--linen-dim);
+    clip-path: circle(0px);
+}
+
+.ring-beans { display: contents; }
+
+.ring-beans div {
+    position: absolute;
+    background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+    opacity: var(--bean);
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
+
+.ring-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.ring-labels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    font-weight: 700;
+    fill: var(--ink);
+    opacity: 0;
+}
+
+.ring-pager {
+    position: absolute;
+    left: calc(38 * var(--r) - 6px);
+    top: calc(var(--oy) + 342 * var(--r));
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--r));
+    opacity: 0;
+}
+
+.ring-pager button {
+    display: grid;
+    place-items: center;
+    width: max(24px, calc(24 * var(--r)));
+    height: max(24px, calc(24 * var(--r)));
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.ring-pager button::before {
+    content: '';
+    width: max(8px, calc(10 * var(--r)));
+    height: max(8px, calc(10 * var(--r)));
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+}
+
+.ring-pager button[aria-current="true"]::before {
+    width: max(18px, calc(22 * var(--r)));
+    height: max(18px, calc(22 * var(--r)));
+    border-color: var(--mocha);
+    box-shadow: inset 0 0 0 max(3px, calc(4 * var(--r))) var(--linen), inset 0 0 0 max(9px, calc(11 * var(--r))) var(--mocha);
+}
+
+.ring-cta {
+    --fill: 0;
+    position: absolute;
+    left: calc(1113 * var(--r) + var(--ox));
+    top: calc(637 * var(--r) + var(--oy));
+    width: calc(277 * var(--r));
+    height: calc(61 * var(--r));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    border: max(1px, calc(1.6 * var(--r))) solid var(--mocha);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: max(12px, calc(25 * var(--r)));
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--linen) calc(var(--fill) * 100%), var(--mocha));
+    opacity: 0;
+    transition: box-shadow 0.3s ease;
+}
+
+.ring-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--mocha);
+    opacity: var(--fill);
+}
+
+.ring-cta:hover { box-shadow: 0 0 0 calc(5 * var(--r)) rgba(201, 162, 126, 0.28); }
+.ring-cta:focus-visible,
+.ring-pager button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Contenido posterior ---------- */
+main > .section,
+.footer { position: relative; z-index: 3; }
+
+.section,
+.footer { scroll-margin-top: 72px; }
+
+.whatsapp-float { z-index: 30; }
+html.ring-active .whatsapp-float { right: auto; left: 30px; }
+
+@media (max-width: 819px), (orientation: portrait) and (max-width: 1024px) {
+    .film-stage { --u: calc(100vw / 820); }
+    .headline { left: 6%; top: max(112px, 13vh); }
+    .headline h1 { font-size: calc(118 * var(--u)); }
+    .headline .spec { font-size: max(12px, calc(34 * var(--u))); }
+    .outline-word { left: 4%; top: 24%; font-size: calc(250 * var(--u)); }
+
+    .ring-pager {
+        left: 50%;
+        top: calc(var(--oy) + 690 * var(--r));
+        transform: translate(-50%, -50%);
+        flex-direction: row;
+    }
+
+    .ring-cta {
+        left: 50%;
+        transform: translateX(-50%);
+        top: calc(var(--oy) + 745 * var(--r));
+        width: max(200px, calc(300 * var(--r)));
+        height: max(48px, calc(70 * var(--r)));
+        font-size: max(14px, calc(28 * var(--r)));
+    }
+
+    .section,
+    .footer { scroll-margin-top: 92px; }
+
+    html.ring-active .whatsapp-float { left: 16px; bottom: 16px; width: 48px; height: 48px; }
+}

@@ -17,16 +17,40 @@
     
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/experience.css">
     <link rel="icon" type="image/x-icon" href="public/cafe_icono.ico">
 
-    <!-- Performance: precarga el póster del hero (alojado localmente) para que sea lo primero que se pinte -->
-    <link rel="preload" as="image" href="public/assets/images/hero/hero-poster.webp" type="image/webp">
+    <!-- Performance: tipografías críticas y conexión temprana con los orígenes de los recursos -->
+    <link rel="preload" as="font" href="public/assets/fonts/fraunces-800.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="public/assets/fonts/manrope.woff2" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
 
     <!-- Íconos (Lucide anclado a versión fija para seguridad y FontAwesome) -->
     <script src="https://unpkg.com/lucide@0.344.0" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+
+    <canvas id="splash" aria-hidden="true"></canvas>
+    <noscript><style>#splash, .ringwrap { display: none; }</style></noscript>
+    <script>
+        /* Si el módulo de animación no llega a cargar, el splash no debe tapar el sitio */
+        setTimeout(function () {
+            var s = document.getElementById('splash');
+            if (s && !s.dataset.running) s.remove();
+        }, 5000);
+    </script>
+
 
     <header class="site-header">
         <nav class="site-nav" id="navbar" aria-label="Principal">
@@ -50,48 +74,36 @@
             </div>
         </nav>
     </header>
+    <canvas id="streamCanvas" aria-hidden="true"></canvas>
 
     <main>
-        <section id="inicio" class="hero">
-            <!-- Performance: video alojado localmente (H.264, sin audio, faststart). 480p para móviles, 720p para el resto; el póster WebP se pinta antes que el video -->
-            <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" class="hero-video" aria-hidden="true" poster="public/assets/images/hero/hero-poster.webp">
-                <source src="public/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 768px)">
-                <source src="public/assets/videos/hero-720p.mp4" type="video/mp4">
-            </video>
-            <!-- Video decorativo: arranca solo, en bucle y sin controles. Si el sistema lo pausa (teclas
-                 multimedia, ahorro de energía, cambio de pestaña), se reanuda -->
-            <script>
-                (function () {
-                    var v = document.querySelector('.hero-video');
-
-                    function play() {
-                        if (document.hidden || !v.paused) return;
-                        var p = v.play();
-                        if (p && p.catch) p.catch(function () {});
-                    }
-
-                    v.addEventListener('pause', function () { setTimeout(play, 200); });
-                    document.addEventListener('visibilitychange', play);
-                    /* Si el navegador bloquea el autoplay (p. ej. modo de bajo consumo), arranca al primer toque */
-                    document.addEventListener('pointerdown', play, { passive: true });
-                    play();
-                })();
-            </script>
-            <div class="hero-overlay"></div>
-            <div class="hero-content">
-                <h1>Donde cada sorbo cuenta una historia</h1>
-                <p class="slogan">Café Rústico — Est. 2024</p>
-                <p>Cafetería de especialidad urbana con alma rústica. Descubre la armonía perfecta entre el aroma artesanal y la sofisticación moderna.</p>
-                <div class="hero-btns">
-                    <a href="menu.html" class="btn btn-primary">Ver nuestro menú</a>
-                    <a href="#reservas" class="btn btn-outline">Reserva ahora</a>
+        <!-- SECCIÓN 1: película controlada por el scroll -->
+        <section id="inicio" class="film">
+            <div class="film-stage">
+                <canvas class="film-canvas" role="img" aria-label="Un chorro de café cae en una taza de vidrio sobre una base de piedra"></canvas>
+                <span class="outline-word" aria-hidden="true">CREMA</span>
+                <div class="headline">
+                    <h1><span data-rise>Café en</span> <span data-rise>espiral.</span></h1>
+                    <p class="spec" data-rise>93°C · 9 BAR · 28 SEG</p>
+                    <p class="sr-only">Café Rústico, cafetería de especialidad urbana con alma rústica. Donde cada sorbo cuenta una historia.</p>
                 </div>
+                <canvas class="tags-canvas" aria-hidden="true"></canvas>
             </div>
         </section>
 
+        <!-- SECCIÓN 2: carrusel 3D de cafés de origen -->
+        <div class="ringwrap">
+            <div class="ring" role="region" aria-label="Carrusel de cafés de origen" inert>
+                <div class="ring-beans" aria-hidden="true"></div>
+                <canvas class="ring-canvas" aria-hidden="true"></canvas>
+                <svg class="ring-labels"></svg>
+                <div class="ring-pager" role="group" aria-label="Elegir café"></div>
+                <a class="ring-cta" href="menu.html">Prueba la espiral</a>
+            </div>
+        </div>
+
         <!-- SECCIÓN: RESERVAS -->
         <section id="reservas" class="section section-reservas">
-            <div class="houndstooth-bg"></div>
             
             <div class="container relative z-1">
                 <div class="text-center mb-16">
@@ -317,5 +329,6 @@
     </a>
 
     <script src="js/main.js"></script>
+    <script type="module" src="js/experience/app.js"></script>
 </body>
 </html>
