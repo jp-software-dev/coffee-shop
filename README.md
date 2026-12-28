@@ -41,7 +41,7 @@ HTML5 semántico, CSS3 moderno, módulos ES y Three.js: con animaciones 3D, una 
 
 **Café Rústico** es el frontend de una cafetería contemporánea. Presenta la identidad de la marca, un menú organizado por categorías, un sistema de reservaciones que envía la solicitud directamente por **WhatsApp** y una sección de opiniones de la comunidad.
 
-El inicio es una experiencia 3D en tres partes: un splash de 2 segundos, una película del espresso que avanza con el scroll y un carrusel de cafés de origen en Three.js.
+El sitio estrena un rediseño en tonos lino y café, con el inicio convertido en una experiencia 3D en tres partes: un splash de 2 segundos, una película del espresso que avanza con el scroll y un carrusel de cafés de origen en Three.js.
 
 ---
 
@@ -60,7 +60,7 @@ El inicio es una experiencia 3D en tres partes: un splash de 2 segundos, una pel
 - **Splash de entrada**: una gota de café y un chorro en espiral que estalla y deja ver la página (sale una sola vez por pestaña y se omite al entrar directo a una sección). Empieza apenas carga la página, sin esperar a las escenas 3D.
 - **Película con scroll**: video filmado sobre fondo verde y recortado en el navegador con WebGL; el chorro pasa por delante de la navegación.
 - **Etiquetas 3D y carrusel**: barras tipográficas que salen del vórtice y seis bolsas en anillo con línea luminosa; se cambia arrastrando, con clic, con los puntos o con las flechas.
-- **Navegación**: logo centrado con las pestañas debajo; se compacta sobre las secciones de contenido. Un *scrollspy* resalta la sección visible.
+- **Navegación**: logo centrado con las pestañas debajo, acceso al menú y botón *Reservar*; se compacta sobre las secciones de contenido. Un *scrollspy* resalta la sección visible.
 - **Menú por categorías**: cuatro secciones (cafés, bebidas frías, postres y alimentos) con encabezados fotográficos.
 - **Visor de productos**: los 32 productos abren una ventana `<dialog>` con su foto, precio, descripción y detalles de preparación, sin botones de más: solo cerrar. Mientras está abierta, la página no se desplaza. La foto se descarga solo al abrirla o al pasar el cursor sobre el nombre, así que no suma a la carga inicial.
 - **Reservaciones por WhatsApp**: el formulario valida en tiempo real (fecha, hora, teléfono y correo) y arma un mensaje que abre `wa.me` con todos los datos de la reservación.
@@ -68,7 +68,7 @@ El inicio es una experiencia 3D en tres partes: un splash de 2 segundos, una pel
 - **Mapa de ubicación**: el iframe de Google Maps se inserta con JavaScript para no bloquear la carga inicial.
 - **Opiniones de la comunidad**: panel plegable con calificación por estrellas y respuesta visual (demostración de interfaz, sin backend). Hay avisos visibles de que las reseñas son de ejemplo y de que el formulario no publica nada.
 - **Animaciones al desplazarse**: efecto de aparición con `IntersectionObserver` y retrasos escalonados en los grupos de tarjetas.
-- **Botón flotante de WhatsApp** para contacto directo desde cualquier página.
+- **Botón flotante de WhatsApp** para contacto directo desde cualquier página; al pasar el cursor muestra el globito «¿Hablamos?».
 - **Diseño adaptable** con CSS Grid, Flexbox y propiedades personalizadas.
 
 ---
