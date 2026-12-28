@@ -1,6 +1,6 @@
 /* Orquesta el inicio: splash, película con scroll, etiquetas 3D, revelado del carrusel y navegación */
 
-import { clamp, seg, smooth, reducedMotion, smallScreen } from './utils.js';
+import { clamp, seg, smooth, reducedMotion, smallScreen, lockScroll } from './utils.js';
 import { playSplash } from './splash.js';
 import { createFilm } from './film.js';
 
@@ -198,7 +198,7 @@ function settled(frames = 8) {
 const scenes = loadScenes();
 if (splash?.isConnected) {
     splash.dataset.running = 'true';
-    html.style.overflow = 'hidden';
+    lockScroll(true);
     const limit = new Promise((resolve) => setTimeout(resolve, 4000));
     Promise.race([Promise.all([scenes, movie.ready]).then(() => settled()), limit])
         .then(() => playSplash(splash, enter));

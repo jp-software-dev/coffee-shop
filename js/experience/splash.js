@@ -1,8 +1,9 @@
 /* Splash de 2.05 s: una gota ámbar, el chorro que la rodea en espiral y el anillo que estalla mostrando la página */
 
-import { clamp, lerp, seg, smooth, knots, loadImage, ASSETS } from './utils.js';
+import { clamp, lerp, seg, smooth, knots, loadImage, lockScroll, ASSETS } from './utils.js';
 
 const END = 2.05;
+const LINGER = 2.5;      // el lienzo, ya transparente, sigue vivo mientras terminan las entradas
 const PHI0 = -Math.PI / 2 - 0.7;
 const UEND = 3.05 * Math.PI + 0.4;
 const U_START = -1.2;
@@ -14,7 +15,6 @@ const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647
 
 export function playSplash(canvas, onHandoff) {
     const ctx = canvas.getContext('2d');
-    const html = document.documentElement;
     const rnd = seeded(7);
     const tailDrops = Array.from({ length: 12 }, () => ({
         u: rnd() * 1.4, v: 0.3 + rnd() * 0.7, s: 0.05 + rnd() * 0.08, j: rnd() - 0.5
@@ -30,11 +30,13 @@ export function playSplash(canvas, onHandoff) {
     let handedOff = false;
     let W = 0, H = 0, dpr = 1;
 
-    html.style.overflow = 'hidden';
+    lockScroll(true);
 
+    let finished = false;
     const finish = () => {
-        canvas.remove();
-        html.style.overflow = '';
+        finished = true;
+        performance.mark('splash-fin');
+        lockScroll(false);
         if (!handedOff) { handedOff = true; onHandoff(); }
     };
 
@@ -244,10 +246,19 @@ export function playSplash(canvas, onHandoff) {
     const frame = (now) => {
         if (start === null) {
             start = now;
+            performance.mark('splash-inicio');   // para medir la fluidez con las herramientas del navegador
             canvas.style.background = 'transparent';
         }
         const t = (now - start) / 1000;
-        if (t >= END) { finish(); return; }
+        if (t >= END) {
+            /* Si el lienzo deja de actualizarse de golpe, algunas gráficas detienen la imagen
+               un cuarto de segundo; aquí ocurriría en plena entrada, así que se retrasa */
+            if (!finished) finish();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (t < END + LINGER) requestAnimationFrame(frame);
+            else canvas.remove();
+            return;
+        }
         paint(t);
         if (!handedOff && t > 1.16) { handedOff = true; onHandoff(); }
         requestAnimationFrame(frame);

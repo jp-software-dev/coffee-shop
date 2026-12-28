@@ -41,3 +41,17 @@ export const loadImage = (src) => new Promise((resolve, reject) => {
     img.onerror = reject;
     img.src = src;
 });
+
+/* Impide desplazarse sin ocultar la barra lateral: ocultarla cambia el ancho de la ventana
+   y obliga a rehacer los gráficos justo al terminar la entrada */
+const SCROLL_KEYS = new Set([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown']);
+const block = (e) => {
+    if (e.type !== 'keydown' || (SCROLL_KEYS.has(e.key) && !e.target.closest?.('a, button, input, textarea, select'))) e.preventDefault();
+};
+const SCROLL_EVENTS = ['wheel', 'touchmove', 'keydown'];
+export function lockScroll(locked) {
+    SCROLL_EVENTS.forEach((type) => {
+        if (locked) window.addEventListener(type, block, { passive: false });
+        else window.removeEventListener(type, block);
+    });
+}
