@@ -155,10 +155,17 @@ let cached = false;
 function cacheFilm() {
     if (cached || navigator.connection?.saveData || film.getBoundingClientRect().bottom <= 0) return;
     cached = true;
-    window.removeEventListener('scroll', cacheFilm);
+    window.removeEventListener('scroll', cacheFilmOnWayUp);
     movie.cacheFrames();
 }
-if (deepLink) window.addEventListener('scroll', cacheFilm, { passive: true });
+/* El salto inicial hasta la sección baja pasando sobre la película: solo cuenta si se sube */
+let lastY = 0;
+function cacheFilmOnWayUp() {
+    const up = window.scrollY < lastY;
+    lastY = window.scrollY;
+    if (up) cacheFilm();
+}
+if (deepLink) window.addEventListener('scroll', cacheFilmOnWayUp, { passive: true });
 else cacheFilm();
 if (reducedMotion || window.scrollY > 20 || deepLink) {
     splash?.remove();
