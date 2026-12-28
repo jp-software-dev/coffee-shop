@@ -13,6 +13,16 @@
     <meta property="og:image" content="https://images.unsplash.com/photo-1517466832364-a428140f1b7d?auto=format&w=1200&q=80&fit=crop">
     <meta property="og:type" content="website">
 
+    <script>
+        /* Al llegar desde otra página a una sección (#reservas…) se aparece en ella, sin recorrer lo anterior */
+        if (location.hash.length > 1) {
+            document.documentElement.classList.add('arriving');
+            addEventListener('load', function () {
+                setTimeout(function () { document.documentElement.classList.remove('arriving'); }, 100);
+            });
+        }
+    </script>
+
     <link rel="stylesheet" href="css/style.css">
     
     <link rel="stylesheet" href="css/animations.css">
@@ -53,23 +63,23 @@
 
     <header class="site-header">
         <nav class="site-nav" id="navbar" aria-label="Principal">
-            <a href="index.html#inicio" class="site-logo">Café<br>Rústico</a>
+            <a href="#inicio" class="site-logo">Café<br>Rústico</a>
             <ul class="nav-links" id="nav-links">
-                <li><a href="index.html#inicio">Inicio</a></li>
+                <li><a href="#inicio">Inicio</a></li>
                 <li><a href="menu.html">Menú</a></li>
-                <li><a href="index.html#reservas">Reservas</a></li>
+                <li><a href="#reservas">Reservas</a></li>
                 <li><a href="comunidad.html">Reseñas</a></li>
-                <li><a href="index.html#ubicacion">Ubicación</a></li>
-                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
             </ul>
             <div class="nav-tools">
-                <a class="nav-icon" href="index.html#ubicacion" aria-label="Horarios y ubicación">
+                <a class="nav-icon" href="#ubicacion" aria-label="Horarios y ubicación">
                     <svg viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10Z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
                 </a>
                 <a class="nav-icon" href="menu.html" aria-label="Buscar en el menú">
                     <svg viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
                 </a>
-                <a class="nav-pill" href="index.html#reservas">Reservar</a>
+                <a class="nav-pill" href="#reservas">Reservar</a>
             </div>
         </nav>
     </header>
@@ -293,12 +303,12 @@
                 <div class="footer-col">
                     <h3>NAVEGACIÓN</h3>
                     <ul class="footer-links">
-                        <li><a href="index.html#inicio">Inicio</a></li>
+                        <li><a href="#inicio">Inicio</a></li>
                         <li><a href="menu.html">Menú</a></li>
-                        <li><a href="index.html#reservas">Reservas</a></li>
+                        <li><a href="#reservas">Reservas</a></li>
                         <li><a href="comunidad.html">Reseñas</a></li>
-                        <li><a href="index.html#ubicacion">Ubicación</a></li>
-                        <li><a href="index.html#contacto">Contacto</a></li>
+                        <li><a href="#ubicacion">Ubicación</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
                     </ul>
                 </div>
 

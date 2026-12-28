@@ -57,7 +57,7 @@ El inicio es una experiencia 3D en tres partes: un splash de 2 segundos, una pel
 
 ## ✨ Funciones
 
-- **Splash de entrada**: una gota de café y un chorro en espiral que estalla y deja ver la página (se omite al entrar directo a una sección). Empieza cuando las escenas 3D ya están preparadas, para que no se trabe.
+- **Splash de entrada**: una gota de café y un chorro en espiral que estalla y deja ver la página (se omite al entrar directo a una sección). Empieza apenas carga la página, sin esperar a las escenas 3D.
 - **Película con scroll**: video filmado sobre fondo verde y recortado en el navegador con WebGL; el chorro pasa por delante de la navegación.
 - **Etiquetas 3D y carrusel**: barras tipográficas que salen del vórtice y seis bolsas en anillo con línea luminosa; se cambia arrastrando, con clic, con los puntos o con las flechas.
 - **Navegación**: logo centrado con las pestañas debajo; se compacta sobre las secciones de contenido. Un *scrollspy* resalta la sección visible.
@@ -88,7 +88,8 @@ La experiencia 3D pesa más que la portada anterior. Descargas principales del i
 - `vercel.json` define la caché de los recursos y cabeceras básicas de seguridad.
 - Three.js se carga desde jsDelivr mediante *import map* y las escenas 3D se importan de forma diferida.
 - El ciclo de dibujo solo corre mientras algo se mueve, y la película no se redibuja si el cuadro no cambió.
-- Las escenas 3D, sus sombreadores y los efectos del splash se preparan con la pantalla quieta, antes de animar (máximo unos segundos en redes lentas).
+- Las escenas 3D y sus sombreadores se preparan cuando termina la animación de entrada (o antes, si se empieza a bajar).
+- Los enlaces a una sección lejana llegan directo, sin recorrer la película ni recargar la página.
 - Los fotogramas de la película se codifican en un *Web Worker*, fuera del hilo principal.
 - La animación persigue al scroll con un suavizado corto, en vez de saltar con cada muesca de la rueda.
 

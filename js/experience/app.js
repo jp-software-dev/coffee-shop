@@ -99,7 +99,7 @@ function schedule() {
 /* Entrada única: navegación y titular suben mientras el chorro cae en la taza */
 function enter() {
     html.classList.add('in');
-    if (!reducedMotion) {
+    if (!reducedMotion && !deepLink) {
         const options = (delay) => ({ duration: 1000, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
         [...nav.children].forEach((child, i) => {
             child.animate([{ opacity: 0, translate: '0 -10px' }, { opacity: 1, translate: '0 0' }], options(i * 80));
@@ -177,29 +177,22 @@ window.addEventListener('resize', resize);
 smallScreen.addEventListener('change', resize);
 update();
 
-/* Resuelve cuando la página vuelve a pintar con fluidez: la gráfica sigue trabajando un rato
-   después de que termina el código que crea las escenas 3D */
-function settled(frames = 4) {
-    return new Promise((resolve) => {
-        let last = performance.now();
-        let smoothFrames = 0;
-        const check = (now) => {
-            smoothFrames = now - last < 40 ? smoothFrames + 1 : 0;
-            last = now;
-            if (smoothFrames >= frames) resolve();
-            else requestAnimationFrame(check);
-        };
-        requestAnimationFrame(check);
-    });
+/* Las escenas 3D no se ven hasta bajar, y crearlas congela la página un momento (segundos en
+   equipos modestos): la entrada empieza sin esperarlas y se preparan cuando ya terminó,
+   o en cuanto la persona empiece a bajar */
+let scenesRequested = false;
+function requestScenes() {
+    if (scenesRequested) return;
+    scenesRequested = true;
+    window.removeEventListener('scroll', requestScenes);
+    loadScenes();
 }
 
-/* Crear las escenas 3D congela la página durante cientos de milisegundos: se hace con la pantalla
-   todavía quieta y la animación de entrada empieza cuando ya todo está listo (o, como máximo, al segundo y medio) */
-const scenes = loadScenes();
 if (splash?.isConnected) {
     splash.dataset.running = 'true';
     lockScroll(true);
-    const limit = new Promise((resolve) => setTimeout(resolve, 1500));
-    Promise.race([Promise.all([scenes, movie.ready]).then(() => settled()), limit])
-        .then(() => playSplash(splash, enter));
+    window.addEventListener('scroll', requestScenes, { passive: true });
+    playSplash(splash, enter, requestScenes);
+} else {
+    requestScenes();
 }

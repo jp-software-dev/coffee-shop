@@ -77,6 +77,24 @@ document.addEventListener('DOMContentLoaded', () => {
         spySections.forEach(section => sectionObserver.observe(section));
     }
 
+    /* 3c. SALTOS LARGOS: un desplazamiento suave de varias pantallas recorrería toda la película y el
+       carrusel; si la sección está lejos se aparece en ella directamente */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            const target = link.hash && document.getElementById(link.hash.slice(1));
+            if (!target || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            if (Math.abs(target.getBoundingClientRect().top) < window.innerHeight * 1.5) return;
+
+            e.preventDefault();
+            document.documentElement.style.scrollBehavior = 'auto';
+            target.scrollIntoView();
+            document.documentElement.style.scrollBehavior = '';
+            history.pushState(null, '', link.hash);
+            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+        });
+    });
+
     /* 4. LÓGICA DE FILTROS PARA EL MENÚ (Con animaciones y Accesibilidad) */
     
     /* Selecciona todos los botones de categorías y todas las tarjetas de platillos */

@@ -13,7 +13,7 @@ const RADIUS_KNOTS = [[1.16, 0.157], [1.24, 0.383], [1.32, 0.436], [1.40, 0.523]
 /* Generador con semilla: todas las cargas se ven igual */
 const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-export function playSplash(canvas, onHandoff) {
+export function playSplash(canvas, onHandoff, onIdle) {
     const ctx = canvas.getContext('2d');
     const rnd = seeded(7);
     const tailDrops = Array.from({ length: 12 }, () => ({
@@ -256,7 +256,7 @@ export function playSplash(canvas, onHandoff) {
             if (!finished) finish();
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             if (t < END + LINGER) requestAnimationFrame(frame);
-            else canvas.remove();
+            else { canvas.remove(); onIdle?.(); }
             return;
         }
         paint(t);

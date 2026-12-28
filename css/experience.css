@@ -233,6 +233,8 @@ body { overflow-x: clip; }
     .outline-word { display: none; }
 }
 
+html.arriving { scroll-behavior: auto; }
+
 /* ---------- Contenido posterior ---------- */
 main > .section,
 .footer { position: relative; z-index: 3; }
