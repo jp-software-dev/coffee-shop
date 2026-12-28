@@ -14,12 +14,21 @@ HTML5 semántico, CSS3 moderno, módulos ES y Three.js: con animaciones 3D, una 
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)
 ![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-C48B5A?style=for-the-badge)
 
-<img src="docs/inicio.jpg" alt="Portada: el chorro de espresso cae en la taza junto al titular Café en espiral" width="100%">
-<img src="docs/carrusel.jpg" alt="Carrusel 3D con las bolsas de café de origen" width="100%">
 
 </div>
 
 ---
+
+## Recorrido del sitio
+
+<img src="docs/recorrido.gif" alt="Recorrido en video de todo el sitio" width="100%">
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/inicio.jpg" alt="Inicio" width="100%"><br><sub>Inicio</sub></td><td width="50%" valign="top"><img src="docs/menu.jpg" alt="Menú" width="100%"><br><sub>Menú</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/comunidad.jpg" alt="Comunidad" width="100%"><br><sub>Comunidad</sub></td><td width="50%" valign="top"><img src="docs/carrusel.jpg" alt="Carrusel de cafés" width="100%"><br><sub>Carrusel de cafés</sub></td></tr>
+</table>
+
+**Redes enlazadas en el pie:** [Facebook](https://www.facebook.com/profile.php?id=61591900231802) · [Instagram](https://www.instagram.com/vanguard.devsec) · [TikTok](https://www.tiktok.com/@vanguarddevsec) · [YouTube](https://www.youtube.com/@vanguarddevsec) · [LinkedIn](https://www.linkedin.com/in/vanguarddevsec), de Vanguard DevSec. El botón flotante abre su WhatsApp.
 
 ## 📑 Contenido
 
