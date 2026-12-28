@@ -14,6 +14,9 @@ HTML5 semántico, CSS3 moderno, módulos ES y Three.js: con animaciones 3D, una 
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)
 ![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-C48B5A?style=for-the-badge)
 
+<img src="docs/inicio.jpg" alt="Portada: el chorro de espresso cae en la taza junto al titular Café en espiral" width="100%">
+<img src="docs/carrusel.jpg" alt="Carrusel 3D con las bolsas de café de origen" width="100%">
+
 </div>
 
 ---
@@ -54,7 +57,7 @@ El inicio es una experiencia 3D en tres partes: un splash de 2 segundos, una pel
 
 ## ✨ Funciones
 
-- **Splash de entrada**: una gota de café y un chorro en espiral que estalla y deja ver la página (se omite al entrar directo a una sección).
+- **Splash de entrada**: una gota de café y un chorro en espiral que estalla y deja ver la página (se omite al entrar directo a una sección). Empieza cuando las escenas 3D ya están preparadas, para que no se trabe.
 - **Película con scroll**: video filmado sobre fondo verde y recortado en el navegador con WebGL; el chorro pasa por delante de la navegación.
 - **Etiquetas 3D y carrusel**: barras tipográficas que salen del vórtice y seis bolsas en anillo con línea luminosa; se cambia arrastrando, con clic, con los puntos o con las flechas.
 - **Navegación**: logo centrado con las pestañas debajo; se compacta sobre las secciones de contenido. Un *scrollspy* resalta la sección visible.
@@ -84,7 +87,10 @@ La experiencia 3D pesa más que la portada anterior. Descargas principales del i
 - La película y las imágenes se alojan en el sitio. La película no se descarga con ahorro de datos ni al entrar directo a una sección, salvo que se suba hasta ella.
 - `vercel.json` define la caché de los recursos y cabeceras básicas de seguridad.
 - Three.js se carga desde jsDelivr mediante *import map* y las escenas 3D se importan de forma diferida.
-- El ciclo de dibujo solo corre mientras algo se mueve.
+- El ciclo de dibujo solo corre mientras algo se mueve, y la película no se redibuja si el cuadro no cambió.
+- Las escenas 3D, sus sombreadores y los efectos del splash se preparan con la pantalla quieta, antes de animar (máximo unos segundos en redes lentas).
+- Los fotogramas de la película se codifican en un *Web Worker*, fuera del hilo principal.
+- La animación persigue al scroll con un suavizado corto, en vez de saltar con cada muesca de la rueda.
 
 <details>
 <summary><strong>Volver a comprimir un modelo</strong></summary>
@@ -99,12 +105,12 @@ npm run models:optimize -- original.glb public/assets/models/bag.glb --compress 
 
 ## ♿ Accesibilidad
 
-- **`prefers-reduced-motion`**: sin splash, película ni transiciones; se ve la taza fija y el carrusel ya colocado. En Windows se activa al apagar *Configuración → Accesibilidad → Efectos visuales → Efectos de animación*.
+- **`prefers-reduced-motion`**: sin splash, película ni transiciones; se ve la taza fija en una pantalla y el carrusel ya colocado en la siguiente. En Windows se activa al apagar *Configuración → Accesibilidad → Efectos visuales → Efectos de animación*.
 - El carrusel se maneja también con teclado (flechas y puntos).
 - HTML semántico (`nav`, `main`, `section`, `footer`) e idioma declarado (`lang="es"`).
 - Los errores de validación se anuncian a los lectores de pantalla con `role="alert"` y `aria-describedby`.
 - Botón flotante de WhatsApp con `aria-label` y calificación por estrellas navegable con teclado.
-- Contraste de la paleta pensado para texto claro sobre la capa oscura de la portada.
+- Texto oscuro sobre fondo lino y jerarquía de encabezados revisada con axe.
 
 ---
 
@@ -146,7 +152,7 @@ El formulario de reservación no tiene backend, pero incluye protecciones del la
 
 ```text
 coffee-shop/
-├── index.html              # Inicio: portada, reservaciones y ubicación
+├── index.html              # Inicio: experiencia 3D, reservaciones y ubicación
 ├── menu.html               # Menú por categorías con visor de fotos
 ├── comunidad.html          # Opiniones y testimonios
 ├── css/
@@ -158,12 +164,14 @@ coffee-shop/
 │   └── animations.css      # Animaciones y movimiento reducido
 ├── js/
 │   ├── main.js             # Aparición al desplazar, reservaciones, mapa, reseñas y visor
-│   └── experience/         # app, splash, film, tags, ring y utils
+│   └── experience/         # app, splash, film, encoder (worker), tags, ring y utils
+├── docs/                   # Capturas del README
 ├── public/
 │   ├── cafe_icono.ico
 │   └── assets/
 │       ├── images/
 │       │   ├── logo/       # Logotipo SVG
+│       │   ├── experience/ # Imágenes de la película y el splash
 │       │   └── menu/       # Fotos WebP de los 32 productos
 │       ├── fonts/          # Fraunces, Manrope y Anton
 │       ├── models/         # Bolsa y taza en GLB comprimido
