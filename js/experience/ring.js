@@ -236,8 +236,11 @@ export async function createRing({ section, onNav }) {
 
     const view = { spin: 0, labels: 0, nav: 0, ctaLine: 0, warm: 0 };
     const landed = () => q >= 0.995;
-    /* Visible: ya empezó el revelado y la sección no ha salido por arriba */
-    const onScreen = () => q > 0 && section.getBoundingClientRect().bottom > section.clientHeight * 0.25;
+    /* Visible: ya empezó el revelado y al menos un cuarto de la sección está en pantalla */
+    const onScreen = () => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return q > 0 && bottom > section.clientHeight * 0.25 && top < window.innerHeight * 0.75;
+    };
 
     /* Puntos de la página: etiquetas curvas, paginador y granos */
     const NS = 'http://www.w3.org/2000/svg';

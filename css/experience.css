@@ -224,6 +224,15 @@ body { overflow-x: clip; }
     .ring { min-height: 0; }
 }
 
+/* Menos movimiento (o efectos de animación apagados en el sistema): sin pantallas de scroll vacías */
+@media (prefers-reduced-motion: reduce) {
+    .film { height: 100vh; }
+    .ringwrap { height: auto; margin-top: 0; }
+    .ring { position: relative; }
+    .tags-canvas,
+    .outline-word { display: none; }
+}
+
 /* ---------- Contenido posterior ---------- */
 main > .section,
 .footer { position: relative; z-index: 3; }

@@ -10,6 +10,7 @@ const html = document.documentElement;
 const nav = $('.site-nav');
 const film = $('.film');
 const stage = $('.film-stage');
+const ringwrap = $('.ringwrap');
 const headline = $('.headline');
 const outline = $('.outline-word');
 const splash = $('#splash');
@@ -49,8 +50,20 @@ function setNav(opacity, compact) {
     nav.style.visibility = opacity > 0.01 ? 'visible' : 'hidden';
 }
 
+/* Sin movimiento no hay recorrido con scroll: la taza ocupa una pantalla y el carrusel,
+   ya aterrizado, la siguiente. Ver el bloque equivalente en experience.css */
+function updateStill() {
+    const vh = stage.offsetHeight;
+    movie.render(3.94, 1, 3.94);
+    ring?.setProgress(1, 9);
+    const rect = ringwrap.getBoundingClientRect();
+    html.classList.toggle('ring-active', rect.top < vh / 2 && rect.bottom > vh / 2);
+    setNav(1, window.scrollY > 40);
+}
+
 function update() {
     frame = 0;
+    if (reducedMotion) return updateStill();
     const rect = film.getBoundingClientRect();
     const vh = stage.offsetHeight;
     const sc = ease(-rect.top, vh);
