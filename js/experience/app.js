@@ -179,7 +179,7 @@ update();
 
 /* Resuelve cuando la página vuelve a pintar con fluidez: la gráfica sigue trabajando un rato
    después de que termina el código que crea las escenas 3D */
-function settled(frames = 8) {
+function settled(frames = 4) {
     return new Promise((resolve) => {
         let last = performance.now();
         let smoothFrames = 0;
@@ -194,12 +194,12 @@ function settled(frames = 8) {
 }
 
 /* Crear las escenas 3D congela la página durante cientos de milisegundos: se hace con la pantalla
-   todavía quieta y la animación de entrada empieza cuando ya todo está listo (o a los 4 s) */
+   todavía quieta y la animación de entrada empieza cuando ya todo está listo (o, como máximo, al segundo y medio) */
 const scenes = loadScenes();
 if (splash?.isConnected) {
     splash.dataset.running = 'true';
     lockScroll(true);
-    const limit = new Promise((resolve) => setTimeout(resolve, 4000));
+    const limit = new Promise((resolve) => setTimeout(resolve, 1500));
     Promise.race([Promise.all([scenes, movie.ready]).then(() => settled()), limit])
         .then(() => playSplash(splash, enter));
 }

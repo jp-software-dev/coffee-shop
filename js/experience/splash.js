@@ -274,7 +274,7 @@ export function playSplash(canvas, onHandoff) {
     const warm = (now) => {
         steady = now - last < 40 ? steady + 1 : 0;
         last = now;
-        if ((!rehearsal.length && steady >= 3) || ++tries > 90) {
+        if ((!rehearsal.length && steady >= 3) || ++tries > 20) {
             requestAnimationFrame(frame);
             return;
         }
