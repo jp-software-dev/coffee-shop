@@ -192,14 +192,33 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         const buffer = document.createElement('canvas');
         const bctx = buffer.getContext('2d');
 
-        const grab = (time) => {
+        const claimed = new Set();
+        /* El número de cuadro sale de la imagen que de verdad se dibuja: con el hilo principal ocupado,
+           el aviso llega tarde y el video ya muestra un cuadro posterior al anunciado */
+        const grab = (announced) => {
+            if (!video.videoWidth) return;
+            let image = video;
+            let time = video.currentTime;
+            if ('VideoFrame' in window) {
+                try {
+                    image = new VideoFrame(video);
+                    time = image.timestamp / 1e6;
+                } catch (err) {
+                    return;
+                }
+            } else if (Math.abs(time - announced) > 1 / FPS) {
+                return;                 // sin VideoFrame se descarta; se recupera después buscando
+            }
             const i = clamp(Math.floor(time * FPS + 0.01), 0, FRAMES - 1);
-            if (blobs[i] || !video.videoWidth) return;
-            const w = Math.min(1600, video.videoWidth);
-            buffer.width = w;
-            buffer.height = Math.round(w * video.videoHeight / video.videoWidth);
-            bctx.drawImage(video, 0, 0, buffer.width, buffer.height);
-            buffer.toBlob((blob) => { if (blob) { blobs[i] = blob; onRedraw(); } }, 'image/jpeg', 0.9);
+            if (!claimed.has(i)) {
+                claimed.add(i);
+                const w = Math.min(1600, video.videoWidth);
+                buffer.width = w;
+                buffer.height = Math.round(w * video.videoHeight / video.videoWidth);
+                bctx.drawImage(image, 0, 0, buffer.width, buffer.height);
+                buffer.toBlob((blob) => { if (blob) { blobs[i] = blob; onRedraw(); } }, 'image/jpeg', 0.9);
+            }
+            if (image !== video) image.close();
         };
 
         const seek = (time) => new Promise((resolve) => {
@@ -221,7 +240,7 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
                 });
             }
             for (let i = 0; i < FRAMES; i++) {
-                if (blobs[i]) continue;
+                if (claimed.has(i)) continue;
                 await seek((i + 0.5) / FPS);
                 grab((i + 0.5) / FPS);
             }
