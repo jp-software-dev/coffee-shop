@@ -81,12 +81,15 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
     const keyer = createKeyer(canvas);
     const streamCtx = streamCanvas.getContext('2d');
     const blobs = new Array(FRAMES);
-    const bitmaps = new Map();      // caché LRU de 14 cuadros decodificados
+    const bitmaps = new Map();      // caché LRU de 20 cuadros decodificados
     const decoding = new Set();
     let still = null;
     let introT = 0;
     let state = { ft: 0, streamA: 1 };
     let vortexShift = 0;
+    let painted = '';               // evita volver a subir y dibujar un cuadro idéntico
+    let paintedImage = null;
+    let lastWanted = 0, direction = 1;
 
     loadImage(ASSETS.still).then((img) => { still = img; draw(); }).catch(() => {});
 
@@ -104,7 +107,7 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         try {
             const bmp = await createImageBitmap(blobs[i]);
             bitmaps.set(i, bmp);
-            while (bitmaps.size > 14) {
+            while (bitmaps.size > 20) {
                 const [old, value] = bitmaps.entries().next().value;
                 value.close();
                 bitmaps.delete(old);
@@ -120,9 +123,14 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
     function source() {
         const wanted = clamp(Math.round(state.ft * FPS), 0, FRAMES - 1);
         const stored = blobs[wanted] ? wanted : nearest(cachedIndices(), wanted);
+        if (wanted !== lastWanted) {
+            direction = wanted > lastWanted ? 1 : -1;
+            lastWanted = wanted;
+        }
         /* Mientras no haya cuadros en caché se muestra la imagen inicial */
         if (stored === null || reducedMotion) return still;
-        for (let i = stored; i <= stored + 3; i++) decode(i);
+        /* Se decodifica por adelantado hacia donde va el scroll, también al subir */
+        for (let n = 0; n <= 6; n++) decode(stored + n * direction);
         if (bitmaps.has(stored)) {
             const bmp = bitmaps.get(stored);
             bitmaps.delete(stored);
@@ -153,6 +161,10 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         const img = source();
         if (!keyer || !img) return;
         const rect = frameRect();
+        const key = [rect.x, rect.y, rect.w, rect.h, state.streamA, canvas.width, canvas.height].join();
+        if (img === paintedImage && key === painted) return;
+        paintedImage = img;
+        painted = key;
         keyer.upload(img);
 
         /* Pasada 1: transparente, para copiar el chorro por delante de la navegación */
@@ -176,6 +188,7 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         streamCanvas.style.height = `${sh}px`;
         streamCanvas.width = canvas.width;
         streamCanvas.height = Math.round(sh * dpr);
+        painted = '';
         draw();
     }
 
@@ -303,6 +316,7 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
     /* Con la película fuera de pantalla no debe quedar el chorro sobre la navegación */
     function clearStream() {
         state.streamA = 0;
+        painted = '';
         streamCtx.clearRect(0, 0, streamCanvas.width, streamCanvas.height);
     }
 
