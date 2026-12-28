@@ -244,6 +244,8 @@ main > .section,
 
 .whatsapp-float { z-index: 30; }
 html.ring-active .whatsapp-float { right: auto; left: 30px; }
+/* A la izquierda, el globito sale hacia la derecha del botón */
+html.ring-active .whatsapp-float::before { right: auto; left: calc(100% + 14px); }
 
 @media (max-width: 819px), (orientation: portrait) and (max-width: 1024px) {
     .film-stage { --u: calc(100vw / 820); }

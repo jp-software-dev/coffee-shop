@@ -111,6 +111,37 @@
     transform: scale(1.1); 
 }
 
+/* Globito "¿Hablamos?" al pasar el cursor o llegar con el teclado. El latido se detiene para que se lea quieto.
+   El enlace ya tiene aria-label, así que los lectores de pantalla no lo repiten */
+.whatsapp-float::before {
+    content: "¿Hablamos?";
+    position: absolute;
+    right: calc(100% + 14px);
+    top: 50%;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: #2B1B12;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    opacity: 0;
+    translate: 8px -50%;
+    pointer-events: none;
+    transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+.whatsapp-float:focus-visible { animation: none; }
+.whatsapp-float:focus-visible::before { opacity: 1; translate: 0 -50%; }
+
+/* Solo con cursor real: en pantallas táctiles el "hover" se queda pegado después de tocar */
+@media (hover: hover) {
+    .whatsapp-float:hover { animation: none; }
+    .whatsapp-float:hover::before { opacity: 1; translate: 0 -50%; }
+}
+
 /* Fotogramas del latido. Se anima "scale" (no "transform") para que el :hover siga funcionando */
 @keyframes pulse-wa {
     0%   { scale: 1;    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
