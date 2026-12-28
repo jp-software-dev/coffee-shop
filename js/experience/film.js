@@ -206,6 +206,17 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         const bctx = buffer.getContext('2d');
 
         const claimed = new Set();
+        const store = (i, blob) => { if (blob) { blobs[i] = blob; onRedraw(); } };
+        let worker = null;
+        if ('VideoFrame' in window && 'OffscreenCanvas' in window) {
+            worker = new Worker(new URL('./encoder.js', import.meta.url));
+            let received = 0;
+            worker.onmessage = ({ data }) => {
+                store(data.i, data.blob);
+                if (++received === FRAMES) worker.terminate();
+            };
+            worker.onerror = () => { worker = null; };
+        }
         /* El número de cuadro sale de la imagen que de verdad se dibuja: con el hilo principal ocupado,
            el aviso llega tarde y el video ya muestra un cuadro posterior al anunciado */
         const grab = (announced) => {
@@ -226,10 +237,14 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
             if (!claimed.has(i)) {
                 claimed.add(i);
                 const w = Math.min(1600, video.videoWidth);
+                if (worker && image !== video) {
+                    worker.postMessage({ i, frame: image, width: w }, [image]);
+                    return;                 // el cuadro ahora pertenece al worker
+                }
                 buffer.width = w;
                 buffer.height = Math.round(w * video.videoHeight / video.videoWidth);
                 bctx.drawImage(image, 0, 0, buffer.width, buffer.height);
-                buffer.toBlob((blob) => { if (blob) { blobs[i] = blob; onRedraw(); } }, 'image/jpeg', 0.9);
+                buffer.toBlob((blob) => store(i, blob), 'image/jpeg', 0.9);
             }
             if (image !== video) image.close();
         };
