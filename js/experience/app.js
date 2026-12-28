@@ -18,6 +18,21 @@ let tags = null;
 let ring = null;
 let ringNav = 0;
 let frame = 0;
+let eased = null;           // posición suavizada de la película
+let lastTime = 0;
+
+/* La animación persigue al scroll en vez de saltar con cada muesca de la rueda.
+   En saltos largos (enlaces de la navegación) se coloca de inmediato */
+function ease(target, vh) {
+    const now = performance.now();
+    const dt = Math.min(now - lastTime, 34);
+    lastTime = now;
+    if (reducedMotion || eased === null || Math.abs(target - eased) > 1.5 * vh) return (eased = target);
+    eased += (target - eased) * (1 - Math.exp(-dt / 90));
+    if (Math.abs(target - eased) < 0.5) eased = target;
+    else schedule();
+    return eased;
+}
 
 const movie = createFilm({
     canvas: $('.film-canvas'),
@@ -38,7 +53,7 @@ function update() {
     frame = 0;
     const rect = film.getBoundingClientRect();
     const vh = stage.offsetHeight;
-    const sc = -rect.top;
+    const sc = ease(-rect.top, vh);
     const p = clamp(sc / (3 * vh));
     const t = 3.94 + 3.0 * p;
     const q = clamp((sc - 3 * vh) / vh);
