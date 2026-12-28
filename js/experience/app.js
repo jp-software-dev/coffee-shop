@@ -163,13 +163,36 @@ else cacheFilm();
 if (reducedMotion || window.scrollY > 20 || deepLink) {
     splash?.remove();
     enter();
-} else if (splash) {
-    splash.dataset.running = 'true';
-    playSplash(splash, enter);
 }
 
 window.addEventListener('scroll', schedule, { passive: true });
 window.addEventListener('resize', resize);
 smallScreen.addEventListener('change', resize);
 update();
-loadScenes();
+
+/* Resuelve cuando la página vuelve a pintar con fluidez: la gráfica sigue trabajando un rato
+   después de que termina el código que crea las escenas 3D */
+function settled(frames = 8) {
+    return new Promise((resolve) => {
+        let last = performance.now();
+        let smoothFrames = 0;
+        const check = (now) => {
+            smoothFrames = now - last < 40 ? smoothFrames + 1 : 0;
+            last = now;
+            if (smoothFrames >= frames) resolve();
+            else requestAnimationFrame(check);
+        };
+        requestAnimationFrame(check);
+    });
+}
+
+/* Crear las escenas 3D congela la página durante cientos de milisegundos: se hace con la pantalla
+   todavía quieta y la animación de entrada empieza cuando ya todo está listo (o a los 4 s) */
+const scenes = loadScenes();
+if (splash?.isConnected) {
+    splash.dataset.running = 'true';
+    html.style.overflow = 'hidden';
+    const limit = new Promise((resolve) => setTimeout(resolve, 4000));
+    Promise.race([Promise.all([scenes, movie.ready]).then(() => settled()), limit])
+        .then(() => playSplash(splash, enter));
+}

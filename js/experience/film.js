@@ -91,7 +91,7 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
     let paintedImage = null;
     let lastWanted = 0, direction = 1;
 
-    loadImage(ASSETS.still).then((img) => { still = img; draw(); }).catch(() => {});
+    const ready = loadImage(ASSETS.still).then((img) => { still = img; draw(); }).catch(() => {});
 
     const nearest = (keys, target) => {
         let best = null;
@@ -335,5 +335,5 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         streamCtx.clearRect(0, 0, streamCanvas.width, streamCanvas.height);
     }
 
-    return { render, resize, startIntro, cacheFrames, clearStream };
+    return { render, resize, startIntro, cacheFrames, clearStream, ready };
 }

@@ -91,14 +91,8 @@ export function playSplash(canvas, onHandoff) {
         ctx.shadowBlur = 0;
     };
 
-    const frame = (now) => {
-        if (start === null) {
-            start = now;
-            canvas.style.background = 'transparent';
-        }
-        const t = (now - start) / 1000;
-        if (t >= END) { finish(); return; }
-
+    /* Dibuja la escena en el segundo t */
+    const paint = (t) => {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = window.innerWidth;
         H = window.innerHeight;
@@ -245,9 +239,39 @@ export function playSplash(canvas, onHandoff) {
                 Rd * d.s * (1 - 0.5 * k) * Math.pow(S, 0.3), d.a);
         });
 
+    };
+
+    const frame = (now) => {
+        if (start === null) {
+            start = now;
+            canvas.style.background = 'transparent';
+        }
+        const t = (now - start) / 1000;
+        if (t >= END) { finish(); return; }
+        paint(t);
         if (!handedOff && t > 1.16) { handedOff = true; onHandoff(); }
         requestAnimationFrame(frame);
     };
 
-    requestAnimationFrame(frame);
+    /* Ensayo: la primera vez que la gráfica pinta cada efecto tarda cientos de milisegundos.
+       Se pintan por adelantado, tapados con el color del fondo, y el reloj empieza cuando
+       los cuadros ya salen a tiempo */
+    const rehearsal = [0.1, 0.7, 1.05, 1.2, 1.45, 1.7];
+    let last = 0;
+    let steady = 0;
+    let tries = 0;
+    const warm = (now) => {
+        steady = now - last < 40 ? steady + 1 : 0;
+        last = now;
+        if ((!rehearsal.length && steady >= 3) || ++tries > 90) {
+            requestAnimationFrame(frame);
+            return;
+        }
+        paint(rehearsal.shift() ?? 0);
+        ctx.fillStyle = '#1C130E';
+        ctx.fillRect(0, 0, W, H - 0.5);     // no cubre todo: así el navegador no descarta lo dibujado
+        requestAnimationFrame(warm);
+    };
+
+    requestAnimationFrame(warm);
 }
