@@ -503,5 +503,18 @@ export async function createRing({ section, onNav }) {
     }
 
     resize();
+
+    /* Compila sombreadores y sube texturas al cargar; si no, todo eso ocurre de golpe al aparecer */
+    renderer.debug.checkShaderErrors = false;
+    await renderer.compileAsync(scene, camera);
+    const hidden = [];
+    scene.traverse((o) => {
+        if (!o.visible) { hidden.push(o); o.visible = true; }
+        if (o.material?.map) renderer.initTexture(o.material.map);
+    });
+    renderer.render(scene, camera);
+    renderer.clear();
+    hidden.forEach((o) => { o.visible = false; });
+
     return { setProgress, resize };
 }

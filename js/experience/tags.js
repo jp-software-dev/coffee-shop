@@ -122,5 +122,11 @@ export async function createTags(canvas) {
     }
 
     resize();
+
+    /* Igual que el carrusel: se prepara antes de la primera aparición */
+    renderer.debug.checkShaderErrors = false;
+    bars.forEach((bar) => renderer.initTexture(bar.map));
+    await renderer.compileAsync(scene, camera);
+
     return { render, resize };
 }
