@@ -106,11 +106,6 @@
     transition: transform 0.3s ease;
 }
 
-/* Escala ligeramente el botón de WhatsApp al pasar el cursor sobre él */
-.whatsapp-float:hover { 
-    transform: scale(1.1); 
-}
-
 /* Globito "¿Hablamos?" al pasar el cursor o llegar con el teclado. El latido se detiene para que se lea quieto.
    El enlace ya tiene aria-label, así que los lectores de pantalla no lo repiten */
 .whatsapp-float::before {
@@ -138,7 +133,7 @@
 
 /* Solo con cursor real: en pantallas táctiles el "hover" se queda pegado después de tocar */
 @media (hover: hover) {
-    .whatsapp-float:hover { animation: none; }
+    .whatsapp-float:hover { animation: none; transform: scale(1.1); }
     .whatsapp-float:hover::before { opacity: 1; translate: 0 -50%; }
 }
 
@@ -162,6 +157,10 @@
         width: 60px;
         height: 60px;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float { animation: none; }
 }
 
 /* Accesibilidad: usuarios que solicitan menos movimiento ven el contenido final directamente, sin animación */
