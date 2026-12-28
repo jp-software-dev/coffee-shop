@@ -99,7 +99,7 @@ function schedule() {
 /* Entrada única: navegación y titular suben mientras el chorro cae en la taza */
 function enter() {
     html.classList.add('in');
-    if (!reducedMotion && !deepLink) {
+    if (!reducedMotion && !skipEntrance) {
         const options = (delay) => ({ duration: 1000, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
         [...nav.children].forEach((child, i) => {
             child.animate([{ opacity: 0, translate: '0 -10px' }, { opacity: 1, translate: '0 0' }], options(i * 80));
@@ -108,7 +108,8 @@ function enter() {
             line.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], options(220 + i * 120));
         });
     }
-    movie.startIntro();
+    if (skipEntrance) movie.skipIntro();
+    else movie.startIntro();
 }
 
 /* Las escenas 3D dependen de Three.js: si falla la descarga, el resto del sitio sigue funcionando */
@@ -146,8 +147,10 @@ function resize() {
 
 movie.resize();
 
-/* Sin splash si se pide menos movimiento o si se llega a una sección (#reservas, #contacto…) */
+/* Sin splash si se pide menos movimiento, si se llega a una sección (#reservas, #contacto…)
+   o si la entrada ya se vio en esta pestaña (ver el script de index.html) */
 const deepLink = location.hash && location.hash !== '#inicio';
+const skipEntrance = deepLink || html.classList.contains('seen');
 
 /* La película pesa varios MB: no se baja con ahorro de datos y, al entrar directo
    a una sección, solo cuando la persona sube hasta ella */
@@ -167,7 +170,7 @@ function cacheFilmOnWayUp() {
 }
 if (deepLink) window.addEventListener('scroll', cacheFilmOnWayUp, { passive: true });
 else cacheFilm();
-if (reducedMotion || window.scrollY > 20 || deepLink) {
+if (reducedMotion || window.scrollY > 20 || skipEntrance) {
     splash?.remove();
     enter();
 }

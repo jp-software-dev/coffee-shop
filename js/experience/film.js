@@ -84,6 +84,7 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
     const bitmaps = new Map();      // caché LRU de 20 cuadros decodificados
     const decoding = new Set();
     let still = null;
+    let served = null;              // imagen de reserva cuando no hay entrada
     let introT = 0;
     let state = { ft: 0, streamA: 1 };
     let vortexShift = 0;
@@ -128,7 +129,10 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
             lastWanted = wanted;
         }
         /* Mientras no haya cuadros en caché se muestra la imagen inicial */
-        if (stored === null || reducedMotion) return still;
+        /* Con el café ya servido, mientras su cuadro no esté en caché no se enseñan los anteriores: repetirían el vertido */
+        const poured = wanted === Math.round(INTRO_END * FPS) && !blobs[wanted];
+        if (reducedMotion) return still;
+        if (stored === null || poured) return (introT === INTRO_END && state.ft === INTRO_END && served) || still;
         /* Se decodifica por adelantado hacia donde va el scroll, también al subir */
         for (let n = 0; n <= 6; n++) decode(stored + n * direction);
         if (bitmaps.has(stored)) {
@@ -314,6 +318,14 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         requestAnimationFrame(step);
     }
 
+    /* Sin entrada: el café aparece ya servido */
+    function skipIntro() {
+        if (reducedMotion) return;
+        introT = INTRO_END;
+        loadImage(ASSETS.poured).then((img) => { served = img; draw(); }).catch(() => {});
+        onRedraw();
+    }
+
     /* Aplica el tiempo del carrete (t) y el avance de la inmersión (tr) */
     function render(t, q, tr) {
         const ft = t <= 3.94 ? introT : knots([[3.94, introT], ...REEL.slice(1)], t);
@@ -335,5 +347,5 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         streamCtx.clearRect(0, 0, streamCanvas.width, streamCanvas.height);
     }
 
-    return { render, resize, startIntro, cacheFrames, clearStream, ready };
+    return { render, resize, startIntro, skipIntro, cacheFrames, clearStream, ready };
 }

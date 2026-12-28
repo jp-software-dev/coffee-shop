@@ -234,6 +234,7 @@ body { overflow-x: clip; }
 }
 
 html.arriving { scroll-behavior: auto; }
+html.seen #splash { display: none; }
 
 /* ---------- Contenido posterior ---------- */
 main > .section,

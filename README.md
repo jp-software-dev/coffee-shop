@@ -57,7 +57,7 @@ El inicio es una experiencia 3D en tres partes: un splash de 2 segundos, una pel
 
 ## ✨ Funciones
 
-- **Splash de entrada**: una gota de café y un chorro en espiral que estalla y deja ver la página (se omite al entrar directo a una sección). Empieza apenas carga la página, sin esperar a las escenas 3D.
+- **Splash de entrada**: una gota de café y un chorro en espiral que estalla y deja ver la página (sale una sola vez por pestaña y se omite al entrar directo a una sección). Empieza apenas carga la página, sin esperar a las escenas 3D.
 - **Película con scroll**: video filmado sobre fondo verde y recortado en el navegador con WebGL; el chorro pasa por delante de la navegación.
 - **Etiquetas 3D y carrusel**: barras tipográficas que salen del vórtice y seis bolsas en anillo con línea luminosa; se cambia arrastrando, con clic, con los puntos o con las flechas.
 - **Navegación**: logo centrado con las pestañas debajo; se compacta sobre las secciones de contenido. Un *scrollspy* resalta la sección visible.

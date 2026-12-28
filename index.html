@@ -14,6 +14,14 @@
     <meta property="og:type" content="website">
 
     <script>
+        /* La animación de entrada sale una sola vez por pestaña: al volver a «Inicio» desde otra página ya no
+           se repite. Va aquí, antes de pintar, para que no parpadee el fondo oscuro */
+        try {
+            if (sessionStorage.getItem('cr_intro')) document.documentElement.classList.add('seen');
+            sessionStorage.setItem('cr_intro', '1');
+        } catch (err) { /* sin almacenamiento, la entrada se muestra en cada visita */ }
+    </script>
+    <script>
         /* Al llegar desde otra página a una sección (#reservas…) se aparece en ella, sin recorrer lo anterior */
         if (location.hash.length > 1) {
             document.documentElement.classList.add('arriving');

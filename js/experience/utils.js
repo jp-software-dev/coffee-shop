@@ -29,6 +29,7 @@ const asset = (path) => new URL(`../../public/assets/${path}`, import.meta.url).
 export const ASSETS = {
     film: asset('videos/espresso-film.mp4'),
     still: asset('images/experience/film-still.webp'),
+    poured: asset('images/experience/film-poured.webp'),   // el café ya servido (cuadro 0.84 s de la película)
     pour: asset('images/experience/pour.webp'),
     bag: asset('models/bag.glb'),
     cup: asset('models/cup.glb')
