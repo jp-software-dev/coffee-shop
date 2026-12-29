@@ -57,9 +57,14 @@ function createKeyer(canvas) {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
+    let size = '';
     return {
+        /* La textura se reserva una vez por tamaño; después cada cuadro solo reemplaza sus píxeles */
         upload(source) {
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+            const next = `${source.width}x${source.height}`;
+            if (next === size) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, source);
+            else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+            size = next;
         },
         /* rect = rectángulo destino en píxeles del canvas */
         draw(rect, clear) {
@@ -106,7 +111,8 @@ export function createFilm({ canvas, streamCanvas, nav, onRedraw }) {
         if (!blobs[i] || bitmaps.has(i) || decoding.has(i)) return;
         decoding.add(i);
         try {
-            const bmp = await createImageBitmap(blobs[i]);
+            /* Sin conversiones de color ni alfa: el cuadro llega a la tarjeta gráfica tal cual */
+            const bmp = await createImageBitmap(blobs[i], { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
             bitmaps.set(i, bmp);
             while (bitmaps.size > 20) {
                 const [old, value] = bitmaps.entries().next().value;

@@ -56,3 +56,6 @@ export function lockScroll(locked) {
         else window.removeEventListener(type, block);
     });
 }
+
+/* Deja pintar un cuadro entre dos tareas pesadas, para que el scroll no se congele */
+export const breathe = () => new Promise((resolve) => setTimeout(resolve, 32));
