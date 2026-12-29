@@ -28,7 +28,7 @@ HTML5 semántico, CSS3 moderno, módulos ES y Three.js: con animaciones 3D, una 
 <tr><td width="50%" valign="top"><img src="docs/comunidad.jpg" alt="Comunidad" width="100%"><br><sub>Comunidad</sub></td><td width="50%" valign="top"><img src="docs/carrusel.jpg" alt="Carrusel de cafés" width="100%"><br><sub>Carrusel de cafés</sub></td></tr>
 </table>
 
-**Redes enlazadas en el pie:** [LinkedIn](https://www.linkedin.com/in/vanguarddevsec) · [Facebook](https://www.facebook.com/profile.php?id=61591900231802) · [Instagram](https://www.instagram.com/vanguard.devsec) · [TikTok](https://www.tiktok.com/@vanguarddevsec) · [YouTube](https://www.youtube.com/@vanguarddevsec), de Vanguard DevSec. El botón flotante abre su WhatsApp.
+El pie enlaza a las redes sociales y el botón flotante abre WhatsApp.
 
 ## 📑 Contenido
 
