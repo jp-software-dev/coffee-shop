@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
-import { clamp, lerp, seg, smooth, eio, eout, knots, reducedMotion, smallScreen, loadImage, ASSETS } from './utils.js';
+import { clamp, lerp, seg, smooth, eio, eout, knots, reducedMotion, smallScreen, loadImage, breathe, ASSETS } from './utils.js';
 
 const STEP = Math.PI / 3;
 const BASE = -266;
@@ -163,6 +163,7 @@ export async function createRing({ section, onNav }) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.9;
+    await breathe();
     const key = new THREE.DirectionalLight('#fff3e4', 1.6);
     key.position.set(-300, 600, 700);
     scene.add(key);
@@ -170,6 +171,7 @@ export async function createRing({ section, onNav }) {
     const camera = new THREE.PerspectiveCamera(24, 1, 10, 30000);
     const carousel = new THREE.Group();
     scene.add(carousel);
+    await breathe();
     const orbit = createOrbit();
     carousel.add(orbit.group);
 
@@ -180,6 +182,7 @@ export async function createRing({ section, onNav }) {
 
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     const [bagGltf, cupGltf] = await Promise.all([loader.loadAsync(ASSETS.bag), loader.loadAsync(ASSETS.cup)]);
+    await breathe();
     const bagTemplate = standing(bagGltf.scene, 470);
     const cupTemplate = standing(cupGltf.scene, 118);
     bagTemplate.root.updateMatrixWorld(true);
@@ -189,6 +192,7 @@ export async function createRing({ section, onNav }) {
     const { x: bw, y: bh, z: bd } = bagTemplate.size;
     const decal = new DecalGeometry(bagMesh, new THREE.Vector3(0, 0.345 * bh, bd / 2), new THREE.Euler(),
         new THREE.Vector3(0.78 * bw, 0.52 * bh, 1.4 * bd));
+    await breathe();
 
     const items = PRODUCTS.map((product) => {
         const group = new THREE.Group();
@@ -511,10 +515,21 @@ export async function createRing({ section, onNav }) {
     renderer.debug.checkShaderErrors = false;
     await renderer.compileAsync(scene, camera);
     const hidden = [];
+    const maps = new Set();
     scene.traverse((o) => {
         if (!o.visible) { hidden.push(o); o.visible = true; }
-        if (o.material?.map) renderer.initTexture(o.material.map);
+        if (o.material?.map) maps.add(o.material.map);
     });
+    for (const map of maps) {
+        await breathe();
+        renderer.initTexture(map);
+    }
+    /* Primero solo la línea y después todo, para no estrenar los sombreadores en el mismo cuadro */
+    items.forEach((item) => { item.group.visible = false; });
+    await breathe();
+    renderer.render(scene, camera);
+    items.forEach((item) => { item.group.visible = true; });
+    await breathe();
     renderer.render(scene, camera);
     renderer.clear();
     hidden.forEach((o) => { o.visible = false; });

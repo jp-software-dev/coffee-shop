@@ -1,7 +1,7 @@
 /* Etiquetas 3D: barras rectas que salen del vórtice como radios y apuntan al centro de la pantalla */
 
 import * as THREE from 'three';
-import { lerp, seg, smooth, eout } from './utils.js';
+import { lerp, seg, smooth, eout, breathe } from './utils.js';
 
 /* texto, ángulo en pantalla, distancia interior y exterior, cuánto se acerca el extremo, ancho */
 const BARS = [
@@ -125,7 +125,10 @@ export async function createTags(canvas) {
 
     /* Igual que el carrusel: se prepara antes de la primera aparición */
     renderer.debug.checkShaderErrors = false;
-    bars.forEach((bar) => renderer.initTexture(bar.map));
+    for (const bar of bars) {
+        await breathe();
+        renderer.initTexture(bar.map);
+    }
     await renderer.compileAsync(scene, camera);
 
     return { render, resize };
